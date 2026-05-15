@@ -1,0 +1,3313 @@
+{
+  "platform": "douyin",
+  "totalTime": 5874,
+  "metrics": {
+    "requestCount": 1,
+    "successCount": 49,
+    "errorCount": 2,
+    "responseTimes": [
+      2885
+    ],
+    "statusCodes": [
+      200
+    ],
+    "contentLengths": [],
+    "selectors": {}
+  },
+  "logs": [
+    {
+      "timestamp": "2026-05-14T15:23:13.997Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "开始抓取抖音实时热点",
+      "data": {},
+      "elapsed": 0
+    },
+    {
+      "timestamp": "2026-05-14T15:23:13.997Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "启动浏览器",
+      "data": {},
+      "elapsed": 0
+    },
+    {
+      "timestamp": "2026-05-14T15:23:14.069Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "浏览器上下文已创建",
+      "data": {},
+      "elapsed": 72
+    },
+    {
+      "timestamp": "2026-05-14T15:23:14.171Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "设置网络监控",
+      "data": {},
+      "elapsed": 174
+    },
+    {
+      "timestamp": "2026-05-14T15:23:14.171Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "开始导航",
+      "data": {
+        "url": "https://www.douyin.com"
+      },
+      "elapsed": 174
+    },
+    {
+      "timestamp": "2026-05-14T15:23:14.174Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 177
+    },
+    {
+      "timestamp": "2026-05-14T15:23:14.497Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 500
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.346Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/libs/pre-build-xgplayer.6",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1349
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.347Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/libs/pre-build-util.942e2",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1350
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.347Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-security.bytegoofy.com/obj/security-secsdk/runtime_bundler_34.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1350
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.347Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/static-style.d735311c.css",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1350
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.348Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/vendors-style-0.8f77d526.",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1351
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.348Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/vendors-style-1.e89c7362.",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1351
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.348Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/vendors-style-2.839d147e.",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1351
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/vendors-style-3.a9b24b7a.",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/vendors-style-4.d0f10fc8.",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/vendors-style-5.cabc5370.",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~0.398e65ce.c",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~11a47a53.361",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~2.de5c55fa.c",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~dd89b446.ff0",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~ceff3691.3e5",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~5.c9a1de9b.c",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~6.d3a3b3b4.c",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~7.48663e73.c",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/island_237ab.a197b",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/island_af08d.d40a3",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/island_79fa5.e43a7",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/routes-route.bf5e0",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.350Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf3-short.ibytedapm.com/slardar/fe/sdk-web/browser.cn.js?bid=douyin_web&globalName=Slardar",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1353
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.379Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-static.applogcdn.com/obj/applog-sdk-static/log-sdk/collect/5/collect.dy.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1382
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.382Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-c-flwb.bytetos.com/obj/rc-client-security/c-webmssdk/1.0.0.20/webmssdk.es5.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1385
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.383Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-c-flwb.bytetos.com/obj/rc-client-security/web/glue/1.0.0.64-fix.01/sdk-glue.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1386
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.383Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-cdn-tos.bytescm.com/obj/static/filter-xss/filter-xss-lastest.umd.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1386
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.383Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://privacy.zijieapi.com/api/web-cmp/sdk/?project_key=dd2ac766b575c31f",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1386
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.383Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://sf1-cdn-tos.douyinstatic.com/obj/accessibility-task-platform/entrance/a11y_web_init.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1386
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.585Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/webid?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1588
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.585Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p-pc-weboff.byteimg.com/tos-cn-i-9r5gewecjs/bdms_1.0.1.19_fix.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1588
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.585Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-rc1.yhgfb-cn-static.com/obj/rc-verifycenter/sec_sdk_build/4.0.22/captcha/index.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1588
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.599Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mon.zijieapi.com/monitor_web/settings/browser-settings?bid=douyin_web&store=1",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1602
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.609Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p-pc-weboff.byteimg.com/tos-cn-i-9r5gewecjs/a795fb49bcbcf8cb1c762a69d57aee48.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 1612
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.694Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mon.zijieapi.com/monitor_web/settings/browser-settings?bid=verify_center_cn&store=1",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1697
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.695Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://vcs.zijieapi.com/vc/setting?aid=6383&pageId=6241",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1698
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.696Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf9-sec.bytetos.com/obj/cookie-project-sdk/cmp.4_0d8db16c.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1699
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.814Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-rc1.yhgfb-cn-static.com/obj/rc-verifycenter/verifycenter/1.0.0.306/index.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1817
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.840Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-cdn-tos.bytescm.com/obj/rc-verifycenter/rmc-nocaptcha/1.0.0.17/setup.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1843
+    },
+    {
+      "timestamp": "2026-05-14T15:23:15.887Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://cdn-tos-cn.bytedance.net/obj/archi/rmc-nocaptcha/1.0.0.17/index.html?aid=6383&h5_check_versi",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 1890
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.013Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/media/logo-horizont-dark.",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3016
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.013Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/media/nav_dark_entry_opti",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3016
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.034Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p5-ex-gddgtc-sign.douyinpic.com/image-cut-tos/dp_0244d6bc34ebedebcfe3baee19f6e4b1~tplv-cs4mn",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3037
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.035Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-sign.douyinpic.com/image-cut-tos/dp_c00608ab2e21ed64324a09b668722956~tplv-dy-resize-wa",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3038
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.035Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-sign.douyinpic.com/image-cut-tos/dp_4a6d0550b7285eec5315b023b6587383~tplv-dy-resize-wa",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3038
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.035Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-sign.douyinpic.com/image-cut-tos/dp_6aa2f91a618a98e98dc0bcdbf6ef1fbf~tplv-dy-resize-wa",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3038
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.035Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-sign.douyinpic.com/image-cut-tos/dp_1c6a5d3d6b21cd2add0f44a57f02257c~tplv-dy-resize-wa",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3038
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.035Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-sign.douyinpic.com/image-cut-tos/dp_a0d85321fef1ba78af913d9b05c51cd5~tplv-dy-resize-wa",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3038
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.035Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-sign.douyinpic.com/image-cut-tos/dp_a68bba9187813dbaecdcf8ca45ad2d72~tplv-dy-resize-wa",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3038
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.035Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p9-pc-sign.douyinpic.com/image-cut-tos/dp_c74173d2a090521bcee7360fb555d93a~tplv-dy-resize-wa",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3038
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.035Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-sign.douyinpic.com/image-cut-tos/dp_e709af65666473fea61c81095f03cf16~tplv-dy-resize-wa",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3038
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.036Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-sign.douyinpic.com/image-cut-tos/a8463f30e60c98d783144b0109a16d46~tplv-dy-vqe2-sr-opt1",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 3039
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.056Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求完成",
+      "data": {
+        "url": "https://www.douyin.com",
+        "duration": 2885,
+        "statusCode": 200
+      },
+      "elapsed": 3059
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.056Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "导航成功",
+      "data": {
+        "url": "https://www.douyin.com",
+        "statusCode": 200,
+        "duration": 2885
+      },
+      "elapsed": 3059
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.110Z",
+      "platform": "douyin",
+      "level": "ERROR",
+      "message": "请求失败",
+      "data": {
+        "url": "https://p9-pc-sign.douyinpic.com/image-cut-tos/dp_c74173d2a090521bcee7360fb555d93a~tplv-dy-resize-wa",
+        "failure": "net::ERR_CONNECTION_RESET"
+      },
+      "elapsed": 3113
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.134Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/runtime~client-entry.d843",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3137
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.134Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/framework.93e1f87a.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3137
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.134Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-0.07dff2f7.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3137
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.136Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-1.28871188.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3139
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-2.a5d79d9e.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-3.bde45951.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-4.f7e0676d.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-5.31bd8b5c.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-6.781a9713.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-7.cb3f2e33.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-8.fe139c00.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-9.5bce67d7.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-10.438f6d7e.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.137Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/player-11.fc297376.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3140
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/lottie.d4ede7d4.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/static-style.9eee968a.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/polyfill.ab70cef9.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/94371.7633bfd3.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/92859.76e0b76b.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/48721.1e95ff39.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/160.1b0dbac5.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/94729.c15b7dde.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/87624.7c25977c.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/38229.6a49a1ce.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.138Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/45046.246c0a56.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3141
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.142Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/92374.21ee46ca.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3145
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.142Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/67674.199b68ae.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3145
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/84113.8b956c0a.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/55455.26aee366.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/88525.d450ee39.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/72373.d6521126.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/25090.ab6c865f.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/22248.b1a95dda.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/70257.2b7e93d3.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/58695.72356e15.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/15957.adf4a085.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.143Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/63402.84beaf93.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3146
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/89649.67b7a361.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/52960.6e6f8a62.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/78054.b165a08d.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/68796.adb7451b.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/45828.8270d54c.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/70288.a051c10e.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/15977.77537834.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/35560.5412be71.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/29914.fb22605d.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/70853.42676f19.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/28702.765204f0.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/22373.e5335cbb.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/99140.b1692763.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.144Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/1252.9033114a.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3147
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/97343.653beec2.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/20814.a6010c6d.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/33068.5a960d27.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/22141.a89f5471.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/50670.97a82471.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/35483.81b36e2b.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/61330.c739e7c9.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/77044.4e0bfa04.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/81684.75d86c4b.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/49667.c5bfe4f1.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/64292.14dfe699.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.145Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/7528.db2dc206.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3148
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.146Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/59816.9c12c7e4.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3149
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.146Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/87756.2a9baa93.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3149
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.146Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/9359.1c93fe3d.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3149
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.146Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/42882.0cf59be6.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3149
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.146Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/2275.0ac4bc6e.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3149
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.146Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/71141.a72ef772.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3149
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.146Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/52670.f045c067.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3149
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.146Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~0.4d84f47c.j",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3149
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.154Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~11a47a53.500",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3157
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.154Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~2.13fb50d2.j",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3157
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.154Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~dd89b446.5e9",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3157
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.155Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~ceff3691.068",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3158
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.155Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~5.95ad8f12.j",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3158
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.155Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~6.a0190557.j",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3158
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.155Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/client-entry~7.83d53a4a.j",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3158
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.155Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/27319.65ebb430.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3158
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.155Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/33910.553fd7d9.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3158
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.155Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/28119.7e57a8d2.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3158
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.155Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/26165.654398e5.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3158
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.155Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/58195.c0981c72.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3158
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.162Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/65499.d29e46f2.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3165
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.163Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/39271.842d1bcd.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3166
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.163Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/21918.fb78863f.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3166
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.163Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/59285.bfda5682.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3166
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.163Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/64270.d0948031.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3166
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.163Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/84377.77678d84.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3166
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.163Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/97222.68ccce30.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3167
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.164Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/22131.9b8e9e4d.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3167
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.164Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/26094.7931da5b.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3167
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.164Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/19624.c7093eee.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3167
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.176Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/35750.a91a601f.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3179
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.177Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/46001.caf4bbba.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3180
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.177Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/20106.41bcc13f.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3180
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.177Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/player-Interaction.",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3180
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.177Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/91410.ef58d953.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3180
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.177Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/19957.5e4c9d3a.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3180
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.177Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/92718.1d656d07.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3180
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.177Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/8393.460ef9dd.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3180
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.177Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/24903.183b5235.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3180
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.177Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/49814.1e9df1cc.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3180
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.178Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/14552.ddf8f957.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3181
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.178Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/89942.8016a611.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3181
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.178Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/43328.6583edf1.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3181
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.178Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/43731.7d040d6e.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3181
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.178Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/routes-route.8d8f6a",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3181
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.226Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/libs/jingxuan-pre-build-u",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3229
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.226Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/libs/jingxuan-big-card-qu",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3229
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.577Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/webid?aid=3722&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 3580
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.588Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mon.zijieapi.com/monitor_browser/collect/batch/security/?bid=douyin_web",
+        "method": "POST",
+        "resourceType": "ping"
+      },
+      "elapsed": 3591
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.665Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/aweme/detail/?device_platform=webapp&aid=6383&channel=channel_pc",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 3668
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.798Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "blob:https://www.douyin.com/001b2639-d738-43a3-b0ce-eef0cba05f5e",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3801
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.915Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/75032.1b196eeb.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3918
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.917Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/19833.4a5cf641.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3920
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.917Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/island_076c3.a7f10",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 3920
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.917Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/island_076c3.533b06",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3920
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.917Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/DetectHevcFrame.10",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 3920
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.917Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/DetectHevcFrame.fdf",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3920
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.917Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/DownloadJXModal.e8",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 3920
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.917Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/DownloadJXModal.36d",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3920
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.917Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/island_4f5df.e836e0",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3920
+    },
+    {
+      "timestamp": "2026-05-14T15:23:17.917Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/33037.146d59ee.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 3920
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.006Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/social/count?device_platform=webapp&aid=6383&channel=channel_pc_",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4009
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.007Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://live.douyin.com/webcast/web/live/watermark/?watermark_key_list=%5B%7B%22watermark_uniq_idx%2",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4010
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.007Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list",
+        "method": "GET",
+        "resourceType": "fetch"
+      },
+      "elapsed": 4010
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.007Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/solution/resource/list/?spot_keys=7359502129541449780_douyin_pc_",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4010
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.007Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://live.douyin.com/webcast/setting/?device_platform=web&aid=6383&update_version_code=170400&pc_",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4010
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.007Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/page/turn/offline?device_platform=webapp&aid=6383&channel=channe",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4010
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.007Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/666eh7nuhfvhpebd/douyin_web/index-ad-22.js",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4010
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.029Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4032
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.029Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/external/notification/?device_platform=webapp&aid=6383&channel=c",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4032
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.029Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/get/user/risklevel/?device_platform=webapp&aid=6383&channel=chan",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4032
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.029Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/island_b69f5.116fe8",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 4032
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.040Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=3722&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4043
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.041Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=3722&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4044
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.046Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/service/2/abtest_config/",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4049
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.046Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4049
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.062Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://tnc0-aliec2.zijieapi.com/get_domains/v5/?tnc_js_sdk_version=2.3.15.0&device_platform=pc&aid=",
+        "method": "GET",
+        "resourceType": "fetch"
+      },
+      "elapsed": 4065
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.547Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/93415.2cca906c.css",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 4550
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.547Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/93415.43faf494.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 4550
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.548Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v2/web/module/feed/?device_platform=webapp&aid=6383&channel=channel_pc_",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4551
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.548Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/douyin/select/tab/course/catagory/tag/?device_platform=webapp&ai",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4551
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.548Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/solution/resource/list/?spot_keys=7359502129541449780_douyin_pc_",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4551
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.548Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/ph-auvym/ljhwZthlaukjlkulzlp/douyin-pc/pylon-wasm/inde",
+        "method": "GET",
+        "resourceType": "fetch"
+      },
+      "elapsed": 4551
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.553Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fonts.bytedance.com/dfd/api/v1/css?family=DFPKingGothicGB-Medium:500&display=swap",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 4556
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.553Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fonts.bytedance.com/dfd/api/v1/css?family=DFPKingGothicGB-Regular:500&display=swap",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 4556
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.599Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4602
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.716Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4719
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.719Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4722
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.745Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4748
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.745Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4748
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.745Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4749
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.746Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4749
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.746Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4749
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.747Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4750
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.747Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4750
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.748Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4751
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.748Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4751
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.749Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4752
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.749Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4752
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.750Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4753
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.789Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://v26-web.douyinvod.com/33f233cb6ed02f1bbafa22cdb572cae6/6a061369/video/tos/cn/tos-cn-ve-15/ow",
+        "method": "GET",
+        "resourceType": "media"
+      },
+      "elapsed": 4792
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.801Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p-pc-weboff.byteimg.com/tos-cn-i-9r5gewecjs/model/home_preload.bytenn",
+        "method": "GET",
+        "resourceType": "fetch"
+      },
+      "elapsed": 4804
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.873Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/RechageBtn.60c03d00",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 4876
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.873Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/electronInject.e55",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 4876
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.873Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/electronInject.2987",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 4876
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.874Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/chunks/TabSwitch.7bc083c4",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 4877
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.874Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/TabSwitch.4712152c.",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 4877
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.875Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/get/user/settings?device_platform=webapp&aid=6383&channel=channe",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4878
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.875Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/5971.b1cd982c.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 4878
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.875Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/22394.deb81d81.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 4878
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.875Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/query/user/?device_platform=webapp&aid=6383&channel=channel_pc_w",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4878
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.875Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v2/web/module/feed/?device_platform=webapp&aid=6383&channel=channel_pc_",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 4878
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.875Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/media/download-guide-blac",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 4878
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.875Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/media/download-guide-whit",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 4878
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.875Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/media/download-guide-blac",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 4878
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.875Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/media/download-guide-whit",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 4878
+    },
+    {
+      "timestamp": "2026-05-14T15:23:18.894Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/transport-schema.d7",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 4897
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.016Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/44755.124ee6e8.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 5019
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.044Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/uuu_265.mp4",
+        "method": "GET",
+        "resourceType": "media"
+      },
+      "elapsed": 5047
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.056Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/recharge_web_vmok/vmok-manifest.json",
+        "method": "GET",
+        "resourceType": "fetch"
+      },
+      "elapsed": 5059
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.072Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5075
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.187Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel",
+        "method": "GET",
+        "resourceType": "fetch"
+      },
+      "elapsed": 5190
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.259Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5262
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.281Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/solution/resource/list/?app_id=6383&spot_keys=735950212954144978",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5284
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.281Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf3-config.bytetcc.com/obj/tcc-config-web/tcc-v2-data-douyin.pc.web-default",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5284
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.281Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/81708.1a4fea9d.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 5284
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.281Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/55539.c6854860.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 5284
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.284Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf3-webcast.bytetos.com/obj/webcast-new/recharge_web_vmok/vmok-remote-entry.9a192be8.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 5287
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.284Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf3-webcast.bytetos.com/obj/webcast-new/recharge_web_vmok/static/js/async/908.b1fe836e.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 5287
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.284Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf3-webcast.bytetos.com/obj/webcast-new/recharge_web_vmok/static/js/async/__federation_expos",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 5287
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.349Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/ttwid/check/",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5352
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.350Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mon.zijieapi.com/monitor_web/settings/browser-settings?bid=verify_center_cn&store=1",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5353
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.350Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://vcs.zijieapi.com/vc/setting?",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5353
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.350Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "bitbrowser://cc/",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 5353
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.351Z",
+      "platform": "douyin",
+      "level": "ERROR",
+      "message": "请求失败",
+      "data": {
+        "url": "bitbrowser://cc/",
+        "failure": "net::ERR_ABORTED"
+      },
+      "elapsed": 5354
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.370Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/webcast/diamond/?type=1&aid=1128&fp=verify_mp5n1ed9_mpY0rvCT_VCn2_4yAV_B9V1_6",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5373
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.425Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mssdk.bytedance.com/web/r/token?ms_appid=6383",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5428
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.434Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/SiderBar.225c97a9.j",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 5437
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.489Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "API响应状态",
+      "data": {
+        "hasData": true,
+        "hasError": false
+      },
+      "elapsed": 5492
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.489Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "数据提取完成",
+      "data": {
+        "count": 49
+      },
+      "elapsed": 5492
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.490Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://lf-douyin-pc-web.douyinstatic.com/obj/douyin-pc-web/ies/douyin_web/async/FeedBackOnline.386c",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 5493
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.513Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/aweme/v1/web/im/get/online_feedback/entrance/?device_platform=webapp&aid=6383",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5516
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.515Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5518
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.562Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/list?aid=6383&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5565
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.823Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://www.douyin.com/passport/general/login_guiding_strategy/?passport_jssdk_version=3.1.3&passpor",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5826
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.824Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://security.zijieapi.com/api/metrics/emit",
+        "method": "POST",
+        "resourceType": "fetch"
+      },
+      "elapsed": 5827
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.824Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-weboff.byteimg.com/tos-cn-i-9r5gewecjs/emblem.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 5827
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.824Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "blob:https://www.douyin.com/72eca062-c235-427d-9576-086bbf399ffa",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 5827
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.857Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://mcs.zijieapi.com/webid?aid=7497&sdk_version=5.1.24_dy",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 5860
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.858Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://p3-pc-weboff.byteimg.com/tos-cn-i-9r5gewecjs/a795fb49bcbcf8cb1c762a69d57aee48.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 5861
+    },
+    {
+      "timestamp": "2026-05-14T15:23:19.871Z",
+      "platform": "douyin",
+      "level": "INFO",
+      "message": "截图已保存",
+      "data": {
+        "filepath": "douyin_1778772199489_success.png"
+      },
+      "elapsed": 5874
+    }
+  ],
+  "summary": {
+    "requests": 1,
+    "success": 49,
+    "errors": 2,
+    "avgResponseTime": 2885,
+    "successRate": "4900.00%"
+  }
+}

@@ -1,0 +1,1019 @@
+{
+  "platform": "weibo",
+  "totalTime": 3189,
+  "metrics": {
+    "requestCount": 1,
+    "successCount": 49,
+    "errorCount": 3,
+    "responseTimes": [
+      419
+    ],
+    "statusCodes": [
+      200
+    ],
+    "contentLengths": [],
+    "selectors": {}
+  },
+  "logs": [
+    {
+      "timestamp": "2026-05-14T15:22:27.806Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "开始抓取微博实时热搜",
+      "data": {},
+      "elapsed": 0
+    },
+    {
+      "timestamp": "2026-05-14T15:22:27.806Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "启动浏览器",
+      "data": {},
+      "elapsed": 0
+    },
+    {
+      "timestamp": "2026-05-14T15:22:27.921Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "浏览器上下文已创建",
+      "data": {},
+      "elapsed": 115
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.039Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "设置网络监控",
+      "data": {},
+      "elapsed": 233
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.040Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "开始导航",
+      "data": {
+        "url": "https://weibo.com"
+      },
+      "elapsed": 234
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.047Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 241
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.211Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://passport.weibo.com/visitor/visitor?entry=miniblog&a=enter&url=https%3A%2F%2Fweibo.com%2F&dom",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 405
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.379Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://passport.weibo.com/js/visitor/mini_original.js?v=20161116",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 573
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.380Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://passport.sinaimg.cn/js/fp/1.2.1.umd.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 574
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.459Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求完成",
+      "data": {
+        "url": "https://weibo.com",
+        "duration": 419,
+        "statusCode": 200
+      },
+      "elapsed": 653
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.460Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "导航成功",
+      "data": {
+        "url": "https://weibo.com",
+        "statusCode": 200,
+        "duration": 419
+      },
+      "elapsed": 654
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.477Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://passport.weibo.com/sso/bd",
+        "method": "POST",
+        "resourceType": "fetch"
+      },
+      "elapsed": 671
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.539Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://passport.weibo.com/visitor/genvisitor2",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 733
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.611Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://login.sina.com.cn/visitor/visitor?a=crossdomain&s=_2AkMdWWeEf8NxqwFRm_0SxW3hbo5-yQ3EieKrBZZf",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 805
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.694Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 888
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.761Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/newlogin?url=https%3A%2F%2Fweibo.com%2F",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 955
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.834Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/m/reward-pc-kits/style.css?version=2.1.5",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1028
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.834Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://js.t.sinajs.cn/static/validate-loader.umd.cjs",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1028
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.896Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/m/weibo-pro-next/assets/index-D2CYiKVs.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1090
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.896Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/m/weibo-pro-next/assets/index-DtmK64kU.css",
+        "method": "GET",
+        "resourceType": "stylesheet"
+      },
+      "elapsed": 1090
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.939Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://passport.sinaimg.cn/js/fp/1.3.2.umd.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1133
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.939Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://cstaticdun.126.net/load.min.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1133
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.939Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://i.sso.sina.com.cn/js/qrcode_login_v2.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1133
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.940Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://static.geetest.com/v4/gt4.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1134
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.940Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://a.sinaimg.cn/mintra/pic/2201111119/wza/aria.js?appid=dc65fe7d7d2aaf372b1ac9945ffbd093",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1134
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.940Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://a.sinaimg.cn/mintra/pic/2406250331/48po.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1134
+    },
+    {
+      "timestamp": "2026-05-14T15:22:28.940Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/m/reward-pc-kits/sdk.js?version=2.1.5",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 1134
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.479Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/config/get_config",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1673
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.479Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/statuses/config",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1673
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.480Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://a.sinaimg.cn/mintra/pic/2112130400/18weibo_login.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 1674
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.480Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://a.sinaimg.cn/mintra/pic/2201190827/32aria.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 1674
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.480Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/getNavConfig",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1674
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.481Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/feed/allGroups?is_new_segment=1&fetch_hot=1",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1675
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.481Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/side/cards",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1675
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.481Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/common/getCopyright",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1675
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.491Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/log/detectVideoCodecSupport?data=%7B%22h264%22:%7B%22supported%22:true,%22det",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1685
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.493Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://a.sinaimg.cn/mintra/pic/2112130543/weibo_login.mp4",
+        "method": "GET",
+        "resourceType": "media"
+      },
+      "elapsed": 1687
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.525Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://a.sinaimg.cn/mintra/pic/2112130543/weibo_login.mp4",
+        "method": "GET",
+        "resourceType": "media"
+      },
+      "elapsed": 1719
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.526Z",
+      "platform": "weibo",
+      "level": "ERROR",
+      "message": "请求失败",
+      "data": {
+        "url": "https://a.sinaimg.cn/mintra/pic/2112130543/weibo_login.mp4",
+        "failure": "net::ERR_ABORTED"
+      },
+      "elapsed": 1720
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.554Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/upload/1005/526/2021/08/23/bg.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 1748
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.554Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/upload/1005/526/2021/08/23/text.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 1748
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.554Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/feed/getTipsAd?posid=pc_unlogin_banner_right&page=login",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1748
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.566Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/side/bandUnified",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1760
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.568Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://a.sinaimg.cn/mintra/pic/2112130543/weibo_login.mp4",
+        "method": "GET",
+        "resourceType": "media"
+      },
+      "elapsed": 1762
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.677Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/log/action?type=pic&uicode=20000405&fid=232184&act_code=4288&ext=module%3A01&",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1871
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.677Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/feed/hottimeline?since_id=0&refresh=0&group_id=102803&containerid=102803&extp",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1871
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.683Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/feed/getTipsAd?posid=pc_unlogin_banner_top&page=login",
+        "method": "GET",
+        "resourceType": "xhr"
+      },
+      "elapsed": 1877
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.703Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://simg.s.weibo.com/moter/flags/2_0.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 1897
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.704Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://simg.s.weibo.com/moter/flags/1_0.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 1898
+    },
+    {
+      "timestamp": "2026-05-14T15:22:29.704Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://simg.s.weibo.com/imgtool/20241104_20241104_zhongbang_icon.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 1898
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.215Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://d.sinaimg.cn/prd/1005/891/2025/02/12/goldv.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2409
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.215Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://tvax4.sinaimg.cn/crop.0.0.690.690.1024/002TLsr9ly8iakuy3heb6j60j60j6wex02.jpg?KID=imgbed,tva",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2409
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/upload/108/1866/2022/11/02/vvip_4.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx4.sinaimg.cn/orj480/002TLsr9ly1id5d0da0emj61mv26hqv702.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://tvax4.sinaimg.cn/crop.0.0.512.512.1024/008crF7Zly8i198abl3hvj30e80e8t8t.jpg?KID=imgbed,tva&E",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/upload/108/1866/2022/11/02/vvip_2.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx1.sinaimg.cn/orj360/008crF7Zgy1id5czd43rhj30pc0u041u.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://tvax4.sinaimg.cn/crop.0.1.1080.1080.1024/005BHmQ1ly8id0k883s29j30u00u0q6n.jpg?KID=imgbed,tva",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx3.sinaimg.cn/orj480/008GgC6Wly1id595ob5r2j31400u0q4t.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://tvax3.sinaimg.cn/crop.0.0.1080.1080.1024/006S6E8Ely8ibozban83fj30u00u0q41.jpg?KID=imgbed,tva",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/upload/108/1866/2022/11/02/vip_7.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx2.sinaimg.cn/orj360/006S6E8Egy1id5047djw7j341w638kjt.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.217Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx2.sinaimg.cn/orj360/006S6E8Egy1id5049s5bwj363841wnpj.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2411
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx4.sinaimg.cn/orj360/006S6E8Egy1id504cdy5oj341w638qvc.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx1.sinaimg.cn/orj360/006S6E8Egy1id5044rwj0j341w638u13.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx1.sinaimg.cn/orj360/006S6E8Egy1id504emnoaj363841w7wn.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx4.sinaimg.cn/orj360/006S6E8Egy1id504h4l8oj341w6381l4.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx2.sinaimg.cn/orj360/006S6E8Egy1id504j7ti4j341w6381l4.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx3.sinaimg.cn/orj360/006S6E8Egy1id504lqsvej341w638kjv.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx3.sinaimg.cn/orj360/006S6E8Egy1id504oelukj341w638kjt.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx3.sinaimg.cn/orj480/002TLsr9ly1id57sh2oajj61qi0z6e8102.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://tvax2.sinaimg.cn/crop.0.0.1080.1080.1024/006yMYrfly8i1sq0ks5qxj30u00u0781.jpg?KID=imgbed,tva",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.218Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/upload/1000/808/2020/02/17/ios_chaohua_header.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2412
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.219Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://h5.sinaimg.cn/upload/100/959/2020/05/09/timeline_card_small_super_default.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2413
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.219Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://wx4.sinaimg.cn/orj360/006yMYrfly1id4dp54cy3j31bb0zjq9g.jpg",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2413
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.266Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://f.video.weibocdn.com/o0/85fenHAglx08xDrBipuE01041200I6vl0E010.mp4?label=mp4_720p&template=72",
+        "method": "GET",
+        "resourceType": "media"
+      },
+      "elapsed": 2460
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.368Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://multimedia.api.weibo.com/2/multimedia/user/play_history/report.json?source=339644097&play_ty",
+        "method": "POST",
+        "resourceType": "xhr"
+      },
+      "elapsed": 2562
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.399Z",
+      "platform": "weibo",
+      "level": "ERROR",
+      "message": "请求失败",
+      "data": {
+        "url": "https://f.video.weibocdn.com/o0/85fenHAglx08xDrBipuE01041200I6vl0E010.mp4?label=mp4_720p&template=72",
+        "failure": "net::ERR_ABORTED"
+      },
+      "elapsed": 2593
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.400Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://f.video.weibocdn.com/o0/85fenHAglx08xDrBipuE01041200I6vl0E010.mp4?label=mp4_720p&template=72",
+        "method": "GET",
+        "resourceType": "media"
+      },
+      "elapsed": 2594
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.402Z",
+      "platform": "weibo",
+      "level": "ERROR",
+      "message": "请求失败",
+      "data": {
+        "url": "https://f.video.weibocdn.com/o0/85fenHAglx08xDrBipuE01041200I6vl0E010.mp4?label=mp4_720p&template=72",
+        "failure": "net::ERR_ABORTED"
+      },
+      "elapsed": 2596
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.469Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://weibo.com/ajax/side/hotSearch",
+        "method": "GET",
+        "resourceType": "fetch"
+      },
+      "elapsed": 2663
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.529Z",
+      "platform": "weibo",
+      "level": "WARN",
+      "message": "响应错误",
+      "data": {
+        "url": "https://multimedia.api.weibo.com/2/multimedia/user/play_history/report.json?source=339644097&play_ty",
+        "status": 401
+      },
+      "elapsed": 2723
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.542Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "API响应状态",
+      "data": {
+        "hasData": true,
+        "hasError": false
+      },
+      "elapsed": 2736
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.542Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "数据提取完成",
+      "data": {
+        "count": 49
+      },
+      "elapsed": 2736
+    },
+    {
+      "timestamp": "2026-05-14T15:22:30.994Z",
+      "platform": "weibo",
+      "level": "INFO",
+      "message": "截图已保存",
+      "data": {
+        "filepath": "weibo_1778772150543_success.png"
+      },
+      "elapsed": 3188
+    }
+  ],
+  "summary": {
+    "requests": 1,
+    "success": 49,
+    "errors": 3,
+    "avgResponseTime": 419,
+    "successRate": "4900.00%"
+  }
+}

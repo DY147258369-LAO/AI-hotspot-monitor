@@ -1,0 +1,5 @@
+{
+  "watch": ["*.js", "src/**/*.js"],
+  "ignore": ["logs/**", "node_modules/**", "*.sqlite"],
+  "ext": "js,json"
+}

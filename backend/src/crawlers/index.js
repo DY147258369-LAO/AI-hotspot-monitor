@@ -1,0 +1,315 @@
+import { getDb } from '../models/db.js'
+import { crawlWeibo } from './weibo.js'
+import { crawlBaidu } from './baidu.js'
+import { crawlBilibili } from './bilibili.js'
+import { crawlBing } from './bing.js'
+import { crawlDouyin } from './douyin.js'
+import { checkAndAlert } from '../utils/alertService.js'
+import { cleanLogs, verifyLogCleanup } from '../utils/logCleaner.js'
+import { validateFreshness, generateFreshnessReport } from '../utils/freshnessValidator.js'
+
+/**
+ * 自动生成热点总结（45-55字）
+ * 基于标题和内容生成简洁的总结
+ */
+function generateSummary(title, content) {
+  // 优先使用内容，如果没有内容则使用标题
+  const text = content || title || ''
+
+  if (!text || text.length === 0) {
+    return '该热点暂无详细内容。'
+  }
+
+  // 清理文本：移除多余空格和特殊字符
+  const cleanText = text.replace(/\s+/g, ' ').trim()
+
+  // 提取核心内容（取前100字作为素材）
+  const sourceText = cleanText.slice(0, 100)
+
+  // 生成总结策略：
+  // 1. 如果原文较短，直接使用
+  // 2. 如果原文较长，提取关键信息
+
+  let summary = ''
+
+  if (sourceText.length <= 55) {
+    // 原文较短，直接使用并补充
+    summary = sourceText
+    if (summary.length < 45) {
+      summary += '，引发网友广泛关注和讨论。'
+    }
+  } else {
+    // 原文较长，智能提取
+    // 尝试在45-55字范围内找到合适的断句点
+    const targetLength = 50
+    const minLength = 45
+    const maxLength = 55
+
+    // 优先尝试在目标长度附近找句号、逗号或空格
+    let cutIndex = targetLength
+
+    // 向前查找合适的断句点
+    for (let i = targetLength; i >= minLength; i--) {
+      if (/[。，！？；]/.test(sourceText[i])) {
+        cutIndex = i + 1
+        break
+      }
+    }
+
+    // 如果没找到，向后查找
+    if (cutIndex === targetLength) {
+      for (let i = targetLength; i <= maxLength && i < sourceText.length; i++) {
+        if (/[。，！？；]/.test(sourceText[i])) {
+          cutIndex = i + 1
+          break
+        }
+      }
+    }
+
+    // 截取总结
+    summary = sourceText.slice(0, cutIndex).trim()
+
+    // 确保总结完整（如果不是以标点结尾，添加句号）
+    if (!/[。！？]/.test(summary[summary.length - 1])) {
+      summary += '。'
+    }
+  }
+
+  // 最终长度校验
+  if (summary.length < 45) {
+    summary += '该话题持续发酵中。'
+  } else if (summary.length > 55) {
+    summary = summary.slice(0, 54) + '...'
+  }
+
+  return summary
+}
+
+const crawlers = {
+  weibo: crawlWeibo,
+  baidu: crawlBaidu,
+  bilibili: crawlBilibili,
+  bing: crawlBing,
+  douyin: crawlDouyin,
+}
+
+/**
+ * 验证数据实时性
+ * 确保抓取到的数据不是过时的（超过24小时）
+ */
+function validateDataFreshness(data, platform) {
+  const now = new Date()
+  const validData = []
+  const staleData = []
+
+  for (const item of data) {
+    // 检查数据是否包含时间信息
+    let itemDate = null
+
+    if (item.crawled_at) {
+      itemDate = new Date(item.crawled_at)
+    } else if (item.created_at) {
+      itemDate = new Date(item.created_at)
+    }
+
+    // 如果没有时间信息，假设数据是新的（因为刚抓取）
+    if (!itemDate || isNaN(itemDate.getTime())) {
+      validData.push(item)
+      continue
+    }
+
+    // 检查数据是否超过24小时
+    const hoursDiff = (now - itemDate) / (1000 * 60 * 60)
+
+    if (hoursDiff <= 24) {
+      validData.push(item)
+    } else {
+      staleData.push({ ...item, hoursStale: Math.round(hoursDiff) })
+    }
+  }
+
+  if (staleData.length > 0) {
+    console.warn(`[数据校验] ${platform}: 发现 ${staleData.length} 条过时数据（超过24小时）`)
+  }
+
+  return {
+    valid: validData,
+    stale: staleData,
+    freshness: data.length > 0 ? (validData.length / data.length * 100).toFixed(1) + '%' : 'N/A',
+  }
+}
+
+/**
+ * 记录抓取时间戳到数据库
+ */
+async function recordCrawlTimestamp(db, platform, result) {
+  try {
+    await db.execute(
+      `INSERT INTO crawl_logs (platform, status, count, duration, crawled_at, error_message)
+       VALUES (?, ?, ?, ?, datetime('now'), ?)`,
+      [
+        platform,
+        result.success ? 'success' : 'failed',
+        result.count,
+        result.duration,
+        result.error || null,
+      ]
+    )
+  } catch (err) {
+    console.error(`[时间戳记录] ${platform} 记录失败:`, err.message)
+  }
+}
+
+/**
+ * 运行所有爬虫 - 增强实时版
+ */
+export async function runAllCrawlers() {
+  console.log('\n========================================')
+  console.log('开始执行实时热点抓取任务')
+  console.log(`当前时间: ${new Date().toLocaleString()}`)
+  console.log('========================================\n')
+
+  const db = getDb()
+  const results = []
+  const startTime = Date.now()
+
+  // 第一步：清理历史日志
+  console.log('[前置步骤] 清理历史日志文件...')
+  const cleanupResult = cleanLogs()
+  if (cleanupResult.success) {
+    console.log(`✓ 日志清理完成: 删除 ${cleanupResult.totalDeleted} 个文件`)
+  } else {
+    console.warn('⚠ 日志清理部分失败:', cleanupResult.errors)
+  }
+
+  // 验证清理结果
+  const verification = verifyLogCleanup()
+  console.log('✓ 日志清理验证完成\n')
+
+  // 第二步：执行爬虫任务
+  for (const [name, crawler] of Object.entries(crawlers)) {
+    const platformStartTime = Date.now()
+    let crawlResult = {
+      platform: name,
+      count: 0,
+      success: false,
+      error: null,
+      duration: 0,
+      timestamp: new Date().toISOString(),
+    }
+
+    try {
+      console.log(`\n========== 开始抓取 ${name} ==========`)
+      console.log(`[${name}] 抓取时间: ${new Date().toLocaleString()}`)
+
+      const data = await crawler()
+      const duration = Date.now() - platformStartTime
+
+      // 数据有效性校验（24小时过滤）
+      const validation = validateDataFreshness(data, name)
+      console.log(`[${name}] 数据新鲜度: ${validation.freshness} (${validation.valid.length}/${data.length})`)
+
+      // 实时性校验（5分钟偏差检测）
+      const freshnessCheck = validateFreshness(data, name, 5)
+      console.log(`[${name}] 实时性校验: 平均偏差 ${freshnessCheck.avgDeviation}分钟, 最大偏差 ${freshnessCheck.maxDeviation}分钟`)
+
+      // 只保存有效数据
+      const validData = validation.valid
+
+      crawlResult.count = validData.length
+      crawlResult.success = validData.length > 0
+      crawlResult.duration = duration
+
+      // 保存原始数据（带实时时间戳和自动生成的总结）
+      if (validData.length > 0) {
+        for (const item of validData) {
+          // 自动生成45-55字的热点总结
+          const summary = generateSummary(item.title, item.content)
+
+          await db.execute(
+            `INSERT INTO hotspots (title, content, url, source, heat_rank, heat_score, summary, crawled_at, created_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+             ON CONFLICT(title, source) DO UPDATE SET
+               content = excluded.content,
+               heat_rank = excluded.heat_rank,
+               heat_score = excluded.heat_score,
+               summary = excluded.summary,
+               crawled_at = datetime('now'),
+               created_at = datetime('now')`,
+            [
+              item.title,
+              item.content || '',
+              item.url,
+              name,
+              item.heat_rank || 0,
+              item.heat_score || 0,
+              summary,
+            ]
+          )
+        }
+        console.log(`✓ ${name}: 成功保存 ${validData.length} 条实时数据 (${duration}ms)`)
+      } else {
+        console.warn(`⚠ ${name}: 未获取到有效数据 (${duration}ms)`)
+      }
+
+      results.push(crawlResult)
+
+      // 记录抓取时间戳
+      await recordCrawlTimestamp(db, name, crawlResult)
+
+      // 检查是否需要告警
+      await checkAndAlert(name, crawlResult)
+
+      // 平台间延迟，避免请求过快
+      if (name !== Object.keys(crawlers).pop()) {
+        await new Promise((resolve) => setTimeout(resolve, 2000))
+      }
+    } catch (error) {
+      const duration = Date.now() - platformStartTime
+      crawlResult.error = error.message
+      crawlResult.duration = duration
+      results.push(crawlResult)
+
+      console.error(`✗ ${name}: 抓取失败 (${duration}ms)`)
+      console.error(`  错误: ${error.message}`)
+
+      // 记录失败时间戳
+      await recordCrawlTimestamp(db, name, crawlResult)
+
+      // 错误告警
+      await checkAndAlert(name, crawlResult)
+    }
+  }
+
+  const totalDuration = Date.now() - startTime
+  console.log(`\n========================================`)
+  console.log('爬虫任务完成')
+  console.log(`总耗时: ${totalDuration}ms`)
+  console.log(`完成时间: ${new Date().toLocaleString()}`)
+  console.log(
+    '结果汇总:',
+    results.map((r) => `${r.platform}(${r.success ? r.count : '失败'})`).join(', ')
+  )
+
+  // 生成实时性测试报告
+  const freshnessReport = generateFreshnessReport(results, 5)
+  console.log('\n========== 实时性测试报告 ==========')
+  console.log(`测试时间: ${freshnessReport.testTime}`)
+  console.log(`时间阈值: ${freshnessReport.thresholdMinutes}分钟`)
+  console.log(`整体状态: ${freshnessReport.overallStatus === 'pass' ? '通过' : '未通过'}`)
+  console.log(`通过平台: ${freshnessReport.summary.passedPlatforms}/${freshnessReport.summary.totalPlatforms}`)
+  console.log(`平均偏差: ${freshnessReport.summary.avgDeviation}分钟`)
+  console.log(`总数据量: ${freshnessReport.summary.totalDataItems}条`)
+  console.log('====================================\n')
+
+  return {
+    results,
+    totalDuration,
+    timestamp: new Date().toISOString(),
+    cleanupResult,
+    verification,
+    freshnessReport,
+  }
+}
+
+export default { runAllCrawlers }

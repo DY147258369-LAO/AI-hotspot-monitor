@@ -1,0 +1,1695 @@
+{
+  "platform": "baidu",
+  "totalTime": 7221,
+  "metrics": {
+    "requestCount": 1,
+    "successCount": 51,
+    "errorCount": 0,
+    "responseTimes": [
+      383
+    ],
+    "statusCodes": [
+      200
+    ],
+    "contentLengths": [],
+    "selectors": {}
+  },
+  "logs": [
+    {
+      "timestamp": "2026-05-15T12:52:27.877Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "开始抓取百度实时热搜",
+      "data": {},
+      "elapsed": 1
+    },
+    {
+      "timestamp": "2026-05-15T12:52:27.877Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "启动浏览器",
+      "data": {},
+      "elapsed": 1
+    },
+    {
+      "timestamp": "2026-05-15T12:52:27.954Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "浏览器上下文已创建",
+      "data": {},
+      "elapsed": 78
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.072Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "设置网络监控",
+      "data": {},
+      "elapsed": 196
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.073Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "开始导航",
+      "data": {
+        "url": "https://top.baidu.com/board?tab=realtime"
+      },
+      "elapsed": 197
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.076Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://top.baidu.com/board?tab=realtime",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 200
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.208Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/hot-bg_7a3003293498c2a12c70f9a2f4d7e4a1.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 332
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.208Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/default-hot-bg_22bf1768d266baa86962bfcdf231bec9.pn",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 332
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.209Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/homepage@2x_daaf4f0f6cf971ed6d9329b30afdf438.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 333
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.209Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/hot_5ea7de29236d15af56034c6c95164969.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 333
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.209Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/whitet@2x_0fd85d7c9f42d73571bd1168903afb74.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 333
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.212Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/c29406543f582893e81fb8546b016754?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 336
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.212Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/icon-same_886375f242bd1538af21a9721f16b170.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 336
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.213Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/line-bg@2x_95cb5a089159c6d5a959a596d460d60a.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 337
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.213Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/981a5b62f1a6d90b85acaada2bf17b66?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 337
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.213Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/f74b658779a85650a2bcadf182d3c2fa?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 337
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.213Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/bb62e33ea1868137e60db7df86b96050?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 337
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.213Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-1.cdn.bcebos.com/fyb/de6163834f53ca92c1273fff98ac9078.jpeg?x-bce-process=image/resize,m_",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 337
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.213Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/04739b34619f3a99386afaa2573f4f39?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 337
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.213Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/12b493cdcc6b1a821f3663c269d157e6?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 337
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.213Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/b18c0fac935d1442029c75999300030c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 337
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/44520063250ba65776a9ac62ad327526?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/98052ee9a97fe328fe9c00a8ef0df5a0?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/7e0a7e074cad5c41bd5870025e9a3cd5?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/54fdaec6097461cf83f14907d81be3bc?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/df65aa4435b07d2176ae96c783c615f6?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/2bcd3bfb8b707160c11a36d2d56f4484?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/be6e9d570a231e37a3b9b7579a97dbec?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/1357b966c73803bcceb0a3f7b7d5df3c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/5d2f8b06d2615d0a035854a222e6a5b3?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/cb2f753b8d82910a27c93541ba20ada1?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.214Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/59491f8c9ebbc6eb8f4434f5bd29cd1b?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 338
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.215Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/3750c6e3da17187075f435ea29fc5638?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 339
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.215Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/355062df9f3f2ba01b1207670e559155?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 339
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.215Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/ce703b3a0cf33a79e977e747dcb3c115?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 339
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.215Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/2b6fdea1ba144c8e5684a528a6a66db3?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 339
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.215Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/a6af4c4d5dea70514d33c77db9890d83?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 339
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.215Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/37bf9234257ddbb5e58eccff40a4104a?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 339
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.215Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/31ad7b09d237421c6f48c50420927522?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 339
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.215Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/df3dad55a5af8c957e2b8f2329f636a2?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 339
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.215Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/96f7f970df9ff154b46b627e9c9360ea?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 339
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/a59e59c3ed3fd497ee5829610676be59?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/8ddb96d7f4fd45dfb90c9dbbd98436c5?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/f71044f7c9190d9ed47ebccc587a0cbe?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/229f19596628e9e27a58238b6d82427b?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/81b3df1530fa299b45b3df6c83bf823c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/cf3119fd476c109165e7e4311a9700b5?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/2965f850def389d1d0e8702d754db3f5?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/678d71ae296b62162673bcd56863db8c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/88a1e849cd40bce5fdd3ec2153e56896?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/31f8fe900ecf6b3f166dde7beaa5c2c9?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.216Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/86ed7c1e25b52ac3b29a4cfa3c8b4632?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 340
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/4837a068cfa19808e7d00ef23fa391c6?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/16cd06df77b84b144a8f22c11148b69d?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/4f928a5f0f4c86ee40784c81e10ed36a?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/843a50847b9ba5b710376d67fb4f1670?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/e6e1562482d823760234b81d5821993f?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/cd3f083119f90a1a12fc47691e00fbfc?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/a2393f468e64218c663ebc3c195e2dc7?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/0b4d19c454f2df3343a620515079602c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/f548b5105247adf0ac33bb5b0bba5450?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/4f8a93015b60e7b31dd2c9fadb4b520d?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/7dc7175b28ced3ae66ae3b76b60b8f75?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fe-prod.cdn.bcebos.com/wise/svg/polyfills.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fe-prod.cdn.bcebos.com/wise/svg/polyfillsIE.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fe-prod.cdn.bcebos.com/wise/svn.min.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.217Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/main_69d1af9.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 341
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.367Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/iconfont_92a48d1bbedbf4e9edf36cb3b355039a.woff2",
+        "method": "GET",
+        "resourceType": "font"
+      },
+      "elapsed": 491
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.456Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求完成",
+      "data": {
+        "url": "https://top.baidu.com/board?tab=realtime",
+        "duration": 383,
+        "statusCode": 200
+      },
+      "elapsed": 580
+    },
+    {
+      "timestamp": "2026-05-15T12:52:28.456Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "导航成功",
+      "data": {
+        "url": "https://top.baidu.com/board?tab=realtime",
+        "statusCode": 200,
+        "duration": 383
+      },
+      "elapsed": 580
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.461Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://top.baidu.com/api/board?platform=wise&tab=realtime",
+        "method": "GET",
+        "resourceType": "fetch"
+      },
+      "elapsed": 2585
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.491Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "API响应状态",
+      "data": {
+        "hasData": true,
+        "hasError": true
+      },
+      "elapsed": 2616
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.492Z",
+      "platform": "baidu",
+      "level": "WARN",
+      "message": "API获取失败，回退到页面抓取",
+      "data": {},
+      "elapsed": 2616
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.492Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "使用备用方式抓取百度热搜",
+      "data": {},
+      "elapsed": 2616
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.494Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://top.baidu.com/board?tab=realtime",
+        "method": "GET",
+        "resourceType": "document"
+      },
+      "elapsed": 2618
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.566Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/hot-bg_7a3003293498c2a12c70f9a2f4d7e4a1.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2690
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.569Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/default-hot-bg_22bf1768d266baa86962bfcdf231bec9.pn",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2693
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.569Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/homepage@2x_daaf4f0f6cf971ed6d9329b30afdf438.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2693
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.569Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/hot_5ea7de29236d15af56034c6c95164969.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2693
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.569Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/whitet@2x_0fd85d7c9f42d73571bd1168903afb74.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2693
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.569Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/c29406543f582893e81fb8546b016754?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2693
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.569Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/icon-same_886375f242bd1538af21a9721f16b170.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2693
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.569Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/line-bg@2x_95cb5a089159c6d5a959a596d460d60a.png",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2693
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.570Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/981a5b62f1a6d90b85acaada2bf17b66?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2694
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.570Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/f74b658779a85650a2bcadf182d3c2fa?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2694
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.570Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/bb62e33ea1868137e60db7df86b96050?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2694
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.570Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-1.cdn.bcebos.com/fyb/de6163834f53ca92c1273fff98ac9078.jpeg?x-bce-process=image/resize,m_",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2694
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.570Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/04739b34619f3a99386afaa2573f4f39?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2694
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.575Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/12b493cdcc6b1a821f3663c269d157e6?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2699
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.575Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/b18c0fac935d1442029c75999300030c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2699
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.575Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/44520063250ba65776a9ac62ad327526?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2699
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.575Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/98052ee9a97fe328fe9c00a8ef0df5a0?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2699
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.576Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/7e0a7e074cad5c41bd5870025e9a3cd5?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2700
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.576Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/54fdaec6097461cf83f14907d81be3bc?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2700
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.576Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/df65aa4435b07d2176ae96c783c615f6?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2700
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.576Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/2bcd3bfb8b707160c11a36d2d56f4484?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2700
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.576Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/be6e9d570a231e37a3b9b7579a97dbec?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2700
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.576Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/1357b966c73803bcceb0a3f7b7d5df3c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2700
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.576Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/5d2f8b06d2615d0a035854a222e6a5b3?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2700
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.577Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/cb2f753b8d82910a27c93541ba20ada1?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2701
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.577Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/59491f8c9ebbc6eb8f4434f5bd29cd1b?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2701
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.577Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/3750c6e3da17187075f435ea29fc5638?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2701
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.577Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/355062df9f3f2ba01b1207670e559155?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2701
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.577Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/ce703b3a0cf33a79e977e747dcb3c115?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2701
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.577Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/2b6fdea1ba144c8e5684a528a6a66db3?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2701
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.577Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/a6af4c4d5dea70514d33c77db9890d83?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2701
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.577Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/37bf9234257ddbb5e58eccff40a4104a?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2701
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.578Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/31ad7b09d237421c6f48c50420927522?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2702
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.578Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/df3dad55a5af8c957e2b8f2329f636a2?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2702
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.582Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/96f7f970df9ff154b46b627e9c9360ea?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2706
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.582Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/a59e59c3ed3fd497ee5829610676be59?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2706
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.582Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/8ddb96d7f4fd45dfb90c9dbbd98436c5?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2706
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.583Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/f71044f7c9190d9ed47ebccc587a0cbe?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2707
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.583Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/229f19596628e9e27a58238b6d82427b?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2707
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.583Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/81b3df1530fa299b45b3df6c83bf823c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2707
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.583Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/cf3119fd476c109165e7e4311a9700b5?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2707
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.583Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/2965f850def389d1d0e8702d754db3f5?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2707
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.583Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/678d71ae296b62162673bcd56863db8c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2707
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.583Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/88a1e849cd40bce5fdd3ec2153e56896?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2707
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.584Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/31f8fe900ecf6b3f166dde7beaa5c2c9?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2708
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.584Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/86ed7c1e25b52ac3b29a4cfa3c8b4632?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2708
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.584Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/4837a068cfa19808e7d00ef23fa391c6?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2708
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.584Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/16cd06df77b84b144a8f22c11148b69d?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2708
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.584Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/4f928a5f0f4c86ee40784c81e10ed36a?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2708
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.584Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/843a50847b9ba5b710376d67fb4f1670?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2708
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.584Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/e6e1562482d823760234b81d5821993f?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2708
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.585Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/cd3f083119f90a1a12fc47691e00fbfc?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2709
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.585Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/a2393f468e64218c663ebc3c195e2dc7?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2709
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.585Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/0b4d19c454f2df3343a620515079602c?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2709
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.585Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/f548b5105247adf0ac33bb5b0bba5450?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2709
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.585Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/4f8a93015b60e7b31dd2c9fadb4b520d?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2709
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.585Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-2.cdn.bcebos.com/hotboard_image/7dc7175b28ced3ae66ae3b76b60b8f75?x-bce-process=image/res",
+        "method": "GET",
+        "resourceType": "image"
+      },
+      "elapsed": 2709
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.585Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fe-prod.cdn.bcebos.com/wise/svg/polyfills.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 2709
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.585Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fe-prod.cdn.bcebos.com/wise/svg/polyfillsIE.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 2709
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.586Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fe-prod.cdn.bcebos.com/wise/svn.min.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 2710
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.586Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/main_69d1af9.js",
+        "method": "GET",
+        "resourceType": "script"
+      },
+      "elapsed": 2710
+    },
+    {
+      "timestamp": "2026-05-15T12:52:30.618Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://fyb-pc-static.cdn.bcebos.com/static/asset/iconfont_92a48d1bbedbf4e9edf36cb3b355039a.woff2",
+        "method": "GET",
+        "resourceType": "font"
+      },
+      "elapsed": 2742
+    },
+    {
+      "timestamp": "2026-05-15T12:52:31.127Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "请求发起",
+      "data": {
+        "url": "https://sp1.baidu.com/5b1ZeDe5KgQFm2e88IuM_a/mwb2.gif?pid=19_120&lid=&ts=1778849551126&group=perf&ty",
+        "method": "POST",
+        "resourceType": "ping"
+      },
+      "elapsed": 3251
+    },
+    {
+      "timestamp": "2026-05-15T12:52:34.619Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "截图已保存",
+      "data": {
+        "filepath": "baidu_1778849554141_fallback.png"
+      },
+      "elapsed": 6743
+    },
+    {
+      "timestamp": "2026-05-15T12:52:34.647Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "备用方式提取完成",
+      "data": {
+        "count": 51
+      },
+      "elapsed": 6771
+    },
+    {
+      "timestamp": "2026-05-15T12:52:34.648Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "数据提取完成",
+      "data": {
+        "count": 51
+      },
+      "elapsed": 6772
+    },
+    {
+      "timestamp": "2026-05-15T12:52:35.097Z",
+      "platform": "baidu",
+      "level": "INFO",
+      "message": "截图已保存",
+      "data": {
+        "filepath": "baidu_1778849554648_success.png"
+      },
+      "elapsed": 7221
+    }
+  ],
+  "summary": {
+    "requests": 1,
+    "success": 51,
+    "errors": 0,
+    "avgResponseTime": 383,
+    "successRate": "5100.00%"
+  }
+}
