@@ -1,30 +1,55 @@
 import { useEffect, useState } from 'react'
-import { Save, Key, Clock, Search, AlertCircle } from 'lucide-react'
+import { Save, Key, Clock, Search, AlertCircle, Globe, ToggleLeft, ToggleRight } from 'lucide-react'
 import { settingsApi } from '../services/api'
+
+const PLATFORM_CONFIG = {
+  douyin: { label: '抖音', color: 'text-neon-pink' },
+  bilibili: { label: 'B站', color: 'text-neon-blue' },
+  baidu: { label: '百度', color: 'text-neon-green' },
+  bing: { label: '必应', color: 'text-neon-purple' },
+  sogou: { label: '搜狗', color: 'text-yellow-400' },
+}
 
 function Settings() {
   const [settings, setSettings] = useState({
     openrouterApiKey: '',
     crawlInterval: '12',
     monitorKeywords: '热点,新闻,科技,娱乐',
+    platformSearchEnabled: {
+      douyin: true,
+      bilibili: true,
+      baidu: true,
+      bing: true,
+      sogou: true,
+    },
   })
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState(null)
-  
+
   useEffect(() => {
     fetchSettings()
   }, [])
-  
+
   const fetchSettings = async () => {
     try {
       setLoading(true)
       const res = await settingsApi.get()
       if (res.data) {
+        let platformConfig = settings.platformSearchEnabled
+        if (res.data.platform_search_enabled) {
+          try {
+            const parsed = JSON.parse(res.data.platform_search_enabled)
+            platformConfig = { ...platformConfig, ...parsed }
+          } catch {
+            platformConfig = settings.platformSearchEnabled
+          }
+        }
         setSettings({
           openrouterApiKey: res.data.openrouterApiKey || '',
           crawlInterval: res.data.crawlInterval || '12',
           monitorKeywords: res.data.monitorKeywords || '热点,新闻,科技,娱乐',
+          platformSearchEnabled: platformConfig,
         })
       }
     } catch (error) {
@@ -33,7 +58,7 @@ function Settings() {
       setLoading(false)
     }
   }
-  
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     try {
@@ -47,12 +72,22 @@ function Settings() {
       setSaving(false)
     }
   }
-  
+
   const handleChange = (e) => {
     const { name, value } = e.target
     setSettings((prev) => ({ ...prev, [name]: value }))
   }
-  
+
+  const togglePlatform = (platform) => {
+    setSettings((prev) => ({
+      ...prev,
+      platformSearchEnabled: {
+        ...prev.platformSearchEnabled,
+        [platform]: !prev.platformSearchEnabled[platform],
+      },
+    }))
+  }
+
   if (loading) {
     return (
       <div className="max-w-2xl mx-auto">
@@ -67,11 +102,11 @@ function Settings() {
       </div>
     )
   }
-  
+
   return (
     <div className="max-w-2xl mx-auto">
       <h1 className="text-3xl font-bold text-gradient mb-8">系统设置</h1>
-      
+
       {message && (
         <div
           className={`mb-6 p-4 rounded-lg flex items-center space-x-2 ${
@@ -84,8 +119,41 @@ function Settings() {
           <span>{message.text}</span>
         </div>
       )}
-      
+
       <form onSubmit={handleSubmit} className="cyber-card p-8 space-y-6">
+        {/* 平台搜索开关 */}
+        <div>
+          <label className="flex items-center space-x-2 text-sm font-medium text-gray-300 mb-3">
+            <Globe className="w-4 h-4 text-neon-blue" />
+            <span>搜索平台开关</span>
+          </label>
+          <div className="grid grid-cols-1 gap-2">
+            {Object.entries(PLATFORM_CONFIG).map(([key, config]) => (
+              <button
+                type="button"
+                key={key}
+                onClick={() => togglePlatform(key)}
+                className={`flex items-center justify-between px-4 py-3 rounded-lg border transition-all ${
+                  settings.platformSearchEnabled[key]
+                    ? 'bg-cyber-dark border-neon-green/30 text-white'
+                    : 'bg-cyber-dark/50 border-cyber-border text-gray-500'
+                }`}
+              >
+                <span className="flex items-center space-x-2">
+                  <span className={`text-lg ${config.color}`}>
+                    {key === 'douyin' ? '🎵' : key === 'bilibili' ? '📺' : key === 'baidu' ? '🔍' : key === 'bing' ? '🌐' : '🔎'}
+                  </span>
+                  <span>{config.label}</span>
+                </span>
+                <span className={settings.platformSearchEnabled[key] ? 'text-neon-green' : 'text-gray-600'}>
+                  {settings.platformSearchEnabled[key] ? <ToggleRight className="w-6 h-6" /> : <ToggleLeft className="w-6 h-6" />}
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="text-gray-500 text-xs mt-2">关闭的平台将不会出现在搜索结果的来源中</p>
+        </div>
+
         {/* OpenRouter API Key */}
         <div>
           <label className="flex items-center space-x-2 text-sm font-medium text-gray-300 mb-2">
@@ -104,7 +172,7 @@ function Settings() {
             在 <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" className="text-neon-blue hover:underline">openrouter.ai/keys</a> 获取 API Key
           </p>
         </div>
-        
+
         {/* Crawl Interval */}
         <div>
           <label className="flex items-center space-x-2 text-sm font-medium text-gray-300 mb-2">
@@ -122,7 +190,7 @@ function Settings() {
             <option value="24">24 小时</option>
           </select>
         </div>
-        
+
         {/* Monitor Keywords */}
         <div>
           <label className="flex items-center space-x-2 text-sm font-medium text-gray-300 mb-2">
@@ -139,7 +207,7 @@ function Settings() {
           />
           <p className="text-gray-500 text-xs mt-2">用于过滤和筛选热点内容</p>
         </div>
-        
+
         {/* Submit Button */}
         <div className="pt-4">
           <button
@@ -152,7 +220,7 @@ function Settings() {
           </button>
         </div>
       </form>
-      
+
       {/* Info Card */}
       <div className="mt-6 cyber-card p-6">
         <h3 className="text-lg font-semibold text-white mb-4">关于 OpenRouter</h3>

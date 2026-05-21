@@ -1,18 +1,20 @@
 import express from 'express'
 import { getDb } from '../models/db.js'
 import { chromium } from 'playwright'
+import { searchDouyin, searchBilibili, isPlatformEnabled } from '../crawlers/search.js'
 
 const router = express.Router()
 
 /**
- * 搜索API - 智能信息检索流程
- * 
+ * 搜索API - 热点信息检索
+ *
  * 流程：
- * 1. 本地数据库模糊匹配（优先）
- * 2. 计算相关性评分
- * 3. 高匹配度结果直接返回
- * 4. 低匹配度/无结果时触发联网搜索
- * 5. 整合、排序、标识来源后返回
+ * 1. 接受关键词
+ * 2. 本地数据库模糊匹配（3个月内数据）
+ * 3. 计算相关性评分
+ * 4. 按发布时间+热度综合排序
+ * 5. 高匹配直接返回 / 低匹配触发联网搜索
+ * 6. 整合、排序后返回
  */
 router.post('/', async (req, res) => {
   const { keyword } = req.body
@@ -27,68 +29,66 @@ router.post('/', async (req, res) => {
   try {
     const db = getDb()
 
-    // ========== 第一步：本地数据库模糊匹配 ==========
-    console.log(`[搜索] 步骤1: 本地数据库模糊匹配`)
-    
-    // 使用多种匹配策略
+    // ========== 第一步：构建3个月时间过滤 ==========
+    const threeMonthsAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
+    console.log(`[搜索] 时间过滤: 最近3个月 (>= ${threeMonthsAgo})`)
+
+    // ========== 第二步：本地数据库模糊匹配 ==========
     const localResult = await db.execute({
       sql: `SELECT * FROM hotspots
-            WHERE title LIKE ? OR content LIKE ? OR summary LIKE ?
-            ORDER BY created_at DESC`,
-      args: [`%${searchKeyword}%`, `%${searchKeyword}%`, `%${searchKeyword}%`]
+            WHERE (title LIKE ? OR content LIKE ? OR summary LIKE ?)
+            AND (crawled_at >= ? OR created_at >= ?)
+            ORDER BY COALESCE(heat_score, 0) DESC, crawled_at DESC`,
+      args: [`%${searchKeyword}%`, `%${searchKeyword}%`, `%${searchKeyword}%`, threeMonthsAgo, threeMonthsAgo]
     })
 
     let localResults = localResult.rows || []
-    console.log(`[搜索] 本地原始匹配: ${localResults.length} 条`)
+    console.log(`[搜索] 本地匹配: ${localResults.length} 条`)
 
-    // ========== 第二步：计算相关性评分 ==========
-    console.log(`[搜索] 步骤2: 计算相关性评分`)
-    
+    // 计算相关性评分
     localResults = localResults.map(item => {
       const relevanceScore = calculateRelevance(item, searchKeyword)
+      const accuracyScore = calculateSearchAccuracy(item)
       return {
         ...item,
         relevance_score: relevanceScore,
+        accuracy_score: accuracyScore,
         source_type: 'local_database'
       }
     })
 
-    // 按相关性排序
-    localResults.sort((a, b) => b.relevance_score - a.relevance_score)
+    // 过滤低准确性数据
+    const verifiedResults = localResults.filter(r => r.accuracy_score >= 40)
+
+    // 综合排序：热度(70%) + 时间(30%)
+    sortByHeatAndTime(verifiedResults)
 
     // ========== 第三步：判断是否需要联网搜索 ==========
-    // 条件：高相关性结果≥3条且最高分≥80，直接返回
-    const highRelevanceResults = localResults.filter(r => r.relevance_score >= 80)
-    const maxRelevance = localResults.length > 0 ? localResults[0].relevance_score : 0
-    
+    const highRelevanceResults = verifiedResults.filter(r => r.relevance_score >= 80)
+    const maxRelevance = verifiedResults.length > 0 ? verifiedResults[0].relevance_score : 0
+
     console.log(`[搜索] 高相关性结果(≥80分): ${highRelevanceResults.length} 条, 最高分: ${maxRelevance}`)
 
-    // 如果本地有高匹配度结果，直接返回
+    // 如果本地有足够高匹配度结果，直接返回
     if (highRelevanceResults.length >= 3 && maxRelevance >= 80) {
-      console.log(`[搜索] 本地匹配度足够高，直接返回结果`)
-      
-      const topResults = highRelevanceResults.slice(0, 20)
-      
+      console.log(`[搜索] 本地匹配度足够高，直接返回`)
+      const topResults = highRelevanceResults.slice(0, 30)
       return res.json({
         success: true,
         source: 'local_database',
         keyword: searchKeyword,
         count: topResults.length,
-        max_relevance: maxRelevance,
         search_strategy: '本地高匹配度优先',
         results: topResults.map(r => formatResult(r))
       })
     }
 
     // ========== 第四步：触发联网搜索 ==========
-    console.log(`[搜索] 步骤4: 本地匹配度不足，触发联网搜索`)
-    
+    console.log(`[搜索] 触发联网搜索`)
     const crawledResults = await crawlByKeyword(searchKeyword)
-    console.log(`[搜索] 联网搜索获取: ${crawledResults.length} 条`)
+    console.log(`[搜索] 联网获取: ${crawledResults.length} 条`)
 
-    // ========== 第五步：保存并整合数据 ==========
-    console.log(`[搜索] 步骤5: 保存并整合数据`)
-    
+    // ========== 第五步：保存并整合 ==========
     const savedCrawledResults = []
     if (crawledResults.length > 0) {
       for (const item of crawledResults) {
@@ -101,17 +101,9 @@ router.post('/', async (req, res) => {
                heat_rank = excluded.heat_rank,
                heat_score = excluded.heat_score,
                crawled_at = excluded.crawled_at`,
-            [
-              item.title,
-              item.content || '',
-              item.url,
-              item.source,
-              item.heat_rank || 0,
-              item.heat_score || 0,
-            ]
+            [item.title, item.content || '', item.url, item.source, item.heat_rank || 0, item.heat_score || 0]
           )
 
-          // 查询保存后的完整记录
           const saved = await db.execute({
             sql: 'SELECT * FROM hotspots WHERE title = ? AND source = ?',
             args: [item.title, item.source],
@@ -119,40 +111,30 @@ router.post('/', async (req, res) => {
 
           if (saved.rows && saved.rows.length > 0) {
             const savedItem = saved.rows[0]
-            const relevanceScore = calculateRelevance(savedItem, searchKeyword)
             savedCrawledResults.push({
               ...savedItem,
-              relevance_score: relevanceScore,
+              relevance_score: calculateRelevance(savedItem, searchKeyword),
+              accuracy_score: calculateSearchAccuracy(savedItem),
               source_type: 'web_crawled'
             })
           }
         } catch (dbError) {
-          console.error(`[搜索] 保存数据失败:`, dbError.message)
+          console.error(`[搜索] 保存失败:`, dbError.message)
         }
       }
     }
 
-    // ========== 第六步：合并、去重、排序 ==========
-    console.log(`[搜索] 步骤6: 合并本地和网络数据`)
-    
-    // 合并所有结果
-    let allResults = [...localResults]
-    
-    // 添加网络数据（去重）
+    // ========== 第六步：合并、去重、综合排序 ==========
+    let allResults = [...verifiedResults]
     for (const crawledItem of savedCrawledResults) {
-      const exists = allResults.some(item => 
+      const exists = allResults.some(item =>
         item.title === crawledItem.title && item.source === crawledItem.source
       )
-      if (!exists) {
-        allResults.push(crawledItem)
-      }
+      if (!exists) allResults.push(crawledItem)
     }
 
-    // 按相关性重新排序
-    allResults.sort((a, b) => b.relevance_score - a.relevance_score)
-
-    // 取前20条最相关的结果
-    const finalResults = allResults.slice(0, 20)
+    sortByHeatAndTime(allResults)
+    const finalResults = allResults.slice(0, 30)
 
     console.log(`[搜索] 完成，共返回 ${finalResults.length} 条结果`)
 
@@ -161,21 +143,45 @@ router.post('/', async (req, res) => {
       source: finalResults.length > 0 ? 'combined' : 'empty',
       keyword: searchKeyword,
       count: finalResults.length,
-      local_count: localResults.length,
-      crawled_count: savedCrawledResults.length,
-      max_relevance: finalResults.length > 0 ? finalResults[0].relevance_score : 0,
       search_strategy: '本地+网络综合检索',
       results: finalResults.map(r => formatResult(r))
     })
 
   } catch (error) {
-    console.error('[搜索] 搜索失败:', error)
-    res.status(500).json({
-      error: '搜索失败',
-      message: error.message
-    })
+    console.error('[搜索] 失败:', error)
+    res.status(500).json({ error: '搜索失败', message: error.message })
   }
 })
+
+/**
+ * 综合排序：热度(70%) + 时间新鲜度(30%)
+ * 确保最新最热的内容排在前面
+ */
+function sortByHeatAndTime(results) {
+  const now = Date.now()
+
+  results.sort((a, b) => {
+    const heatA = a.heat_score || 0
+    const heatB = b.heat_score || 0
+
+    const timeA = new Date(a.crawled_at || a.created_at || now).getTime()
+    const timeB = new Date(b.crawled_at || b.created_at || now).getTime()
+
+    // 热度分：归一化到 0-100
+    const maxHeat = Math.max(heatA, heatB, 1)
+    const heatScoreA = (heatA / maxHeat) * 70
+    const heatScoreB = (heatB / maxHeat) * 70
+
+    // 时间分：越新越高，归一化到 0-30
+    const maxTime = Math.max(timeA, timeB, now)
+    const minTime = Math.min(timeA, timeB, now - 90 * 86400000)
+    const timeRange = Math.max(maxTime - minTime, 1)
+    const timeScoreA = ((timeA - minTime) / timeRange) * 30
+    const timeScoreB = ((timeB - minTime) / timeRange) * 30
+
+    return (heatScoreB + timeScoreB) - (heatScoreA + timeScoreA)
+  })
+}
 
 /**
  * 计算相关性评分 (0-100)
@@ -184,7 +190,7 @@ router.post('/', async (req, res) => {
 function calculateRelevance(item, keyword) {
   let score = 0
   const keywordLower = keyword.toLowerCase()
-  
+
   // 标题匹配（权重最高）
   const title = (item.title || '').toLowerCase()
   if (title === keywordLower) {
@@ -196,36 +202,86 @@ function calculateRelevance(item, keyword) {
       score += 5
     }
   }
-  
+
   // 内容匹配
   const content = (item.content || '').toLowerCase()
   const contentMatches = (content.match(new RegExp(keywordLower, 'g')) || []).length
   if (contentMatches > 0) {
     score += Math.min(contentMatches * 3, 15)  // 最多15分
   }
-  
+
   // 摘要匹配
   const summary = (item.summary || '').toLowerCase()
   if (summary.includes(keywordLower)) {
     score += 10
   }
-  
+
   // 内容质量加分
   if (item.summary && item.summary.length > 50) {
     score += 5  // 有AI摘要
   }
-  
+
   if (item.heat_score > 5000) {
     score += 5  // 高热度
   }
-  
+
   // 时效性加分（最近7天）
   const createdAt = new Date(item.created_at)
   const daysDiff = (Date.now() - createdAt.getTime()) / (1000 * 60 * 60 * 24)
   if (daysDiff <= 7) {
     score += 5
   }
-  
+
+  return Math.min(score, 100)
+}
+
+/**
+ * 计算搜索准确性评分 (0-100)
+ * 评估信息真实性、时效性和相关性
+ */
+function calculateSearchAccuracy(item) {
+  let score = 0
+  const now = new Date()
+
+  // 1. 来源可信度 (0-30分)
+  const trustedSources = ['weibo', 'baidu', 'bilibili', 'bing', 'douyin']
+  const mediumTrustSources = ['baidu_search', 'bing_search', 'sogou_search']
+  if (trustedSources.includes(item.source)) {
+    score += 30
+  } else if (mediumTrustSources.includes(item.source)) {
+    score += 20
+  } else {
+    score += 10
+  }
+
+  // 2. 时效性 (0-25分)
+  const itemDate = new Date(item.crawled_at || item.created_at || now)
+  const hoursDiff = (now - itemDate) / (1000 * 60 * 60)
+  if (hoursDiff <= 24) score += 25
+  else if (hoursDiff <= 72) score += 20
+  else if (hoursDiff <= 168) score += 15
+  else if (hoursDiff <= 720) score += 10
+  else score += 5
+
+  // 3. 内容完整性 (0-20分)
+  const titleLength = (item.title || '').length
+  const contentLength = (item.content || '').length
+  if (titleLength >= 10 && contentLength >= 30) score += 20
+  else if (titleLength >= 8 && contentLength >= 10) score += 15
+  else if (titleLength >= 5) score += 10
+  else score += 5
+
+  // 4. URL有效性 (0-15分)
+  if (item.url && item.url.startsWith('https')) score += 15
+  else if (item.url && item.url.startsWith('http')) score += 10
+  else if (item.url) score += 5
+
+  // 5. 热度指标 (0-10分)
+  if (item.heat_score > 100000) score += 10
+  else if (item.heat_score > 10000) score += 7
+  else if (item.heat_score > 1000) score += 5
+  else score += 2
+
   return Math.min(score, 100)
 }
 
@@ -245,10 +301,21 @@ function formatResult(item) {
     heat_rank: item.heat_rank,
     heat_score: item.heat_score,
     relevance_score: item.relevance_score,
+    accuracy_score: item.accuracy_score,
+    accuracy_level: getAccuracyLevel(item.accuracy_score),
     sentiment: item.sentiment,
     created_at: item.created_at,
     crawled_at: item.crawled_at
   }
+}
+
+/**
+ * 获取准确度等级
+ */
+function getAccuracyLevel(score) {
+  if (score >= 70) return 'high'
+  if (score >= 50) return 'medium'
+  return 'low'
 }
 
 /**
@@ -265,33 +332,89 @@ function getSourceLabel(source, sourceType) {
     bing_search: '必应搜索',
     sogou_search: '搜狗搜索'
   }
-  
+
   const platform = platformNames[source] || source
-  
+
   if (sourceType === 'web_crawled') {
     return `${platform} · 实时抓取`
   }
-  
+
   return `${platform} · 历史数据`
 }
 
 /**
  * 根据关键词抓取全网热点
+ * 自动检查各平台启停状态，仅抓取已启用的平台
  */
 async function crawlByKeyword(keyword) {
   const encodedKeyword = encodeURIComponent(keyword)
 
-  // 并行抓取3个搜索引擎
-  const [baiduResults, bingResults, sogouResults] = await Promise.all([
-    crawlBaidu(encodedKeyword, keyword),
-    crawlBing(encodedKeyword, keyword),
-    crawlSogou(encodedKeyword, keyword),
-  ])
+  // 并行检查平台状态并抓取
+  const crawlTasks = []
+
+  // 百度（使用现有函数）
+  crawlTasks.push(
+    (async () => {
+      if (await isPlatformEnabled('baidu')) {
+        return crawlBaidu(encodedKeyword, keyword)
+      }
+      console.log('[搜索] 百度搜索已禁用，跳过')
+      return []
+    })()
+  )
+
+  // 必应（使用现有函数）
+  crawlTasks.push(
+    (async () => {
+      if (await isPlatformEnabled('bing')) {
+        return crawlBing(encodedKeyword, keyword)
+      }
+      console.log('[搜索] 必应搜索已禁用，跳过')
+      return []
+    })()
+  )
+
+  // 搜狗（使用现有函数）
+  crawlTasks.push(
+    (async () => {
+      if (await isPlatformEnabled('sogou')) {
+        return crawlSogou(encodedKeyword, keyword)
+      }
+      console.log('[搜索] 搜狗搜索已禁用，跳过')
+      return []
+    })()
+  )
+
+  // 抖音（使用独立搜索模块）
+  crawlTasks.push(
+    (async () => {
+      if (await isPlatformEnabled('douyin')) {
+        return searchDouyin(keyword)
+      }
+      console.log('[搜索] 抖音搜索已禁用，跳过')
+      return []
+    })()
+  )
+
+  // B站（使用独立搜索模块）
+  crawlTasks.push(
+    (async () => {
+      if (await isPlatformEnabled('bilibili')) {
+        return searchBilibili(keyword)
+      }
+      console.log('[搜索] B站搜索已禁用，跳过')
+      return []
+    })()
+  )
+
+  const [baiduResults, bingResults, sogouResults, douyinResults, bilibiliResults] = await Promise.all(crawlTasks)
 
   const results = [
     ...baiduResults,
     ...bingResults,
     ...sogouResults,
+    ...douyinResults,
+    ...bilibiliResults,
   ]
 
   // 过滤和排序结果

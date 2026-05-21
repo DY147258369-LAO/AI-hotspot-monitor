@@ -25,13 +25,20 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
   try {
     const db = getDb()
-    const { openrouterApiKey, crawlInterval, monitorKeywords } = req.body
+    const { openrouterApiKey, crawlInterval, monitorKeywords, platformSearchEnabled } = req.body
 
     const settings = [
       { key: 'openrouterApiKey', value: openrouterApiKey },
       { key: 'crawlInterval', value: crawlInterval },
       { key: 'monitorKeywords', value: monitorKeywords },
     ]
+
+    if (platformSearchEnabled) {
+      settings.push({
+        key: 'platform_search_enabled',
+        value: typeof platformSearchEnabled === 'string' ? platformSearchEnabled : JSON.stringify(platformSearchEnabled),
+      })
+    }
 
     for (const setting of settings) {
       await db.execute({

@@ -9,6 +9,93 @@ import { cleanLogs, verifyLogCleanup } from '../utils/logCleaner.js'
 import { validateFreshness, generateFreshnessReport } from '../utils/freshnessValidator.js'
 
 /**
+ * 计算热点准确度分数
+ * 基于多维度指标评估热点质量
+ */
+function calculateAccuracyScore(item) {
+  let score = 0
+  const now = new Date()
+  const itemDate = new Date(item.crawled_at || item.created_at || now)
+
+  // 1. 时间新鲜度（0-40分）
+  const hoursDiff = (now - itemDate) / (1000 * 60 * 60)
+  if (hoursDiff <= 1) score += 40
+  else if (hoursDiff <= 6) score += 35
+  else if (hoursDiff <= 12) score += 30
+  else if (hoursDiff <= 24) score += 25
+  else if (hoursDiff <= 72) score += 20
+  else if (hoursDiff <= 168) score += 15
+  else if (hoursDiff <= 720) score += 10
+  else score += 5
+
+  // 2. 内容完整度（0-25分）
+  const titleLength = (item.title || '').length
+  const contentLength = (item.content || '').length
+  if (titleLength >= 10 && contentLength >= 20) score += 25
+  else if (titleLength >= 8 && contentLength >= 10) score += 20
+  else if (titleLength >= 5) score += 15
+  else score += 10
+
+  // 3. 热度指标（0-20分）
+  const heatScore = item.heat_score || 0
+  const heatRank = item.heat_rank || 999
+  if (heatScore >= 1000000) score += 20
+  else if (heatScore >= 500000) score += 18
+  else if (heatScore >= 100000) score += 15
+  else if (heatScore >= 50000) score += 12
+  else if (heatScore >= 10000) score += 10
+  else if (heatScore >= 1000) score += 8
+  else score += 5
+
+  // 排名奖励
+  if (heatRank <= 3) score += 5
+  else if (heatRank <= 10) score += 3
+  else if (heatRank <= 20) score += 1
+
+  // 4. URL有效性（0-10分）
+  if (item.url && item.url.startsWith('http')) score += 10
+  else if (item.url) score += 5
+
+  return score
+}
+
+/**
+ * 过滤低质量热点
+ * 基于准确度分数过滤
+ */
+function filterByAccuracy(data, platform) {
+  const MIN_ACCURACY_SCORE = 60 // 最低准确度分数
+  console.log(`[filterByAccuracy] ${platform} 开始准确度过滤，数据量=${data.length}, 最低分数=${MIN_ACCURACY_SCORE}`)
+
+  const validData = []
+  const lowQualityData = []
+
+  for (const item of data) {
+    const score = calculateAccuracyScore(item)
+    item.accuracy_score = score
+
+    if (score >= MIN_ACCURACY_SCORE) {
+      validData.push(item)
+    } else {
+      lowQualityData.push({ ...item, accuracyScore: score })
+    }
+  }
+
+  if (lowQualityData.length > 0) {
+    console.warn(`[准确度过滤] ${platform}: 过滤 ${lowQualityData.length} 条低质量数据（分数<${MIN_ACCURACY_SCORE}）`)
+  }
+
+  const avgScore = data.length > 0 ? (data.reduce((sum, item) => sum + (item.accuracy_score || 0), 0) / data.length).toFixed(1) : 0
+  console.log(`[filterByAccuracy] ${platform} 过滤完成: 保留=${validData.length}, 过滤=${lowQualityData.length}, 平均分数=${avgScore}`)
+
+  return {
+    valid: validData,
+    lowQuality: lowQualityData,
+    avgScore,
+  }
+}
+
+/**
  * 自动生成热点总结（45-55字）
  * 基于标题和内容生成简洁的总结
  */
@@ -95,10 +182,13 @@ const crawlers = {
 
 /**
  * 验证数据实时性
- * 确保抓取到的数据不是过时的（超过24小时）
+ * 确保抓取到的数据不是过时的（超过3个月）
  */
 function validateDataFreshness(data, platform) {
   const now = new Date()
+  const threeMonthsAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000) // 3个月前
+  console.log(`[validateDataFreshness] ${platform} 开始校验，当前时间=${now.toISOString()}, 3个月前=${threeMonthsAgo.toISOString()}, 总数据=${data.length}`)
+
   const validData = []
   const staleData = []
 
@@ -118,19 +208,19 @@ function validateDataFreshness(data, platform) {
       continue
     }
 
-    // 检查数据是否超过24小时
-    const hoursDiff = (now - itemDate) / (1000 * 60 * 60)
-
-    if (hoursDiff <= 24) {
+    // 检查数据是否超过3个月
+    if (itemDate >= threeMonthsAgo) {
       validData.push(item)
     } else {
-      staleData.push({ ...item, hoursStale: Math.round(hoursDiff) })
+      staleData.push({ ...item, daysStale: Math.round((now - itemDate) / (1000 * 60 * 60 * 24)) })
     }
   }
 
   if (staleData.length > 0) {
-    console.warn(`[数据校验] ${platform}: 发现 ${staleData.length} 条过时数据（超过24小时）`)
+    console.warn(`[数据校验] ${platform}: 发现 ${staleData.length} 条过时数据（超过3个月）`)
   }
+
+  console.log(`[validateDataFreshness] ${platform} 校验完成: 有效=${validData.length}, 过时=${staleData.length}, 新鲜度=${data.length > 0 ? (validData.length / data.length * 100).toFixed(1) + '%' : 'N/A'}`)
 
   return {
     valid: validData,
@@ -205,16 +295,39 @@ export async function runAllCrawlers() {
       const data = await crawler()
       const duration = Date.now() - platformStartTime
 
-      // 数据有效性校验（24小时过滤）
+      // 数据有效性校验（3个月过滤）
+      console.log(`[${name}] 开始数据有效性校验，原始数据量: ${data.length} 条`)
       const validation = validateDataFreshness(data, name)
-      console.log(`[${name}] 数据新鲜度: ${validation.freshness} (${validation.valid.length}/${data.length})`)
+      console.log(`[${name}] 数据新鲜度: ${validation.freshness} (有效${validation.valid.length}条/总计${data.length}条，过滤${validation.stale.length}条)`)
+      if (validation.stale.length > 0) {
+        console.log(`[${name}] 过时数据详情:`, validation.stale.slice(0, 3).map(s => ({ title: s.title?.substring(0, 20), daysStale: s.daysStale })))
+      }
+
+      // 准确度过滤
+      console.log(`[${name}] 开始准确度过滤...`)
+      const accuracyFilter = filterByAccuracy(validation.valid, name)
+      console.log(`[${name}] 准确度过滤结果: 平均分数 ${accuracyFilter.avgScore}, 保留 ${accuracyFilter.valid.length}/${validation.valid.length} 条，过滤低质量 ${accuracyFilter.lowQuality.length} 条`)
+      if (accuracyFilter.lowQuality.length > 0) {
+        console.log(`[${name}] 低质量数据详情:`, accuracyFilter.lowQuality.slice(0, 3).map(s => ({ title: s.title?.substring(0, 20), accuracyScore: s.accuracyScore })))
+      }
 
       // 实时性校验（5分钟偏差检测）
       const freshnessCheck = validateFreshness(data, name, 5)
       console.log(`[${name}] 实时性校验: 平均偏差 ${freshnessCheck.avgDeviation}分钟, 最大偏差 ${freshnessCheck.maxDeviation}分钟`)
 
+      // 对有效数据按发布时间降序排序（最新的优先）
+      console.log(`[${name}] 开始按发布时间降序排序...`)
+      const sortedData = accuracyFilter.valid.sort((a, b) => {
+        const dateA = new Date(a.crawled_at || a.created_at || 0)
+        const dateB = new Date(b.crawled_at || b.created_at || 0)
+        return dateB - dateA // 降序排列
+      })
+      if (sortedData.length > 0) {
+        console.log(`[${name}] 排序后前3条数据时间:`, sortedData.slice(0, 3).map(s => s.crawled_at || s.created_at))
+      }
+
       // 只保存有效数据
-      const validData = validation.valid
+      const validData = sortedData
 
       crawlResult.count = validData.length
       crawlResult.success = validData.length > 0
@@ -222,32 +335,42 @@ export async function runAllCrawlers() {
 
       // 保存原始数据（带实时时间戳和自动生成的总结）
       if (validData.length > 0) {
+        console.log(`[${name}] 开始保存数据到数据库，共 ${validData.length} 条`)
+        let savedCount = 0
         for (const item of validData) {
           // 自动生成45-55字的热点总结
           const summary = generateSummary(item.title, item.content)
 
-          await db.execute(
-            `INSERT INTO hotspots (title, content, url, source, heat_rank, heat_score, summary, crawled_at, created_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
-             ON CONFLICT(title, source) DO UPDATE SET
-               content = excluded.content,
-               heat_rank = excluded.heat_rank,
-               heat_score = excluded.heat_score,
-               summary = excluded.summary,
-               crawled_at = datetime('now'),
-               created_at = datetime('now')`,
-            [
-              item.title,
-              item.content || '',
-              item.url,
-              name,
-              item.heat_rank || 0,
-              item.heat_score || 0,
-              summary,
-            ]
-          )
+          try {
+            const result = await db.execute(
+              `INSERT INTO hotspots (title, content, url, source, heat_rank, heat_score, summary, crawled_at, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+               ON CONFLICT(title, source) DO UPDATE SET
+                 content = excluded.content,
+                 heat_rank = excluded.heat_rank,
+                 heat_score = excluded.heat_score,
+                 summary = excluded.summary,
+                 crawled_at = datetime('now'),
+                 created_at = datetime('now')`,
+              [
+                item.title,
+                item.content || '',
+                item.url,
+                name,
+                item.heat_rank || 0,
+                item.heat_score || 0,
+                summary,
+              ]
+            )
+            savedCount++
+            if (savedCount <= 3) {
+              console.log(`[${name}] 保存第${savedCount}条: title=${item.title?.substring(0, 30)}, heat_rank=${item.heat_rank}, heat_score=${item.heat_score}`)
+            }
+          } catch (dbError) {
+            console.error(`[${name}] 单条数据保存失败:`, dbError.message, 'title=', item.title?.substring(0, 30))
+          }
         }
-        console.log(`✓ ${name}: 成功保存 ${validData.length} 条实时数据 (${duration}ms)`)
+        console.log(`✓ ${name}: 成功保存 ${savedCount}/${validData.length} 条实时数据 (${duration}ms)`)
       } else {
         console.warn(`⚠ ${name}: 未获取到有效数据 (${duration}ms)`)
       }

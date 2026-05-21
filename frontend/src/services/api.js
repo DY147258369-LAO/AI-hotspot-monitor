@@ -43,7 +43,7 @@ export const settingsApi = {
 
 // 搜索相关 API
 export const searchApi = {
-  // 搜索并抓取
+  // 搜索热点（固定3个月内，按热度+时间排序）
   crawlAndSearch: (keyword) => api.post('/search', { keyword }),
 }
 

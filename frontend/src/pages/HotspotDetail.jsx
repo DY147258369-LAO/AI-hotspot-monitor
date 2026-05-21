@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ExternalLink, Clock, TrendingUp, MessageSquare, Sparkles } from 'lucide-react'
+import { useParams, useNavigate, useLocation } from 'react-router-dom'
+import { ArrowLeft, ExternalLink, Clock, TrendingUp, MessageSquare, Sparkles, X } from 'lucide-react'
 import { formatDistanceToNow } from 'date-fns'
 import { zhCN } from 'date-fns/locale'
 import { hotspotApi } from '../services/api'
@@ -8,8 +8,12 @@ import { hotspotApi } from '../services/api'
 function HotspotDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const [hotspot, setHotspot] = useState(null)
   const [loading, setLoading] = useState(true)
+
+  const fromSearch = location.state?.from === 'search'
+  const searchQuery = location.state?.query || ''
 
   useEffect(() => {
     fetchHotspot()
@@ -25,6 +29,14 @@ function HotspotDetail() {
     } finally {
       setLoading(false)
     }
+  }
+
+  const handleBack = () => {
+    navigate(-1)
+  }
+
+  const handleExit = () => {
+    navigate('/hotspots', { replace: false })
   }
   
   const platformNames = {
@@ -73,14 +85,26 @@ function HotspotDetail() {
   
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      {/* Back Button */}
-      <button
-        onClick={() => navigate(-1)}
-        className="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        <span>返回</span>
-      </button>
+      {/* Back & Exit Buttons */}
+      <div className="flex items-center justify-between">
+        <button
+          onClick={handleBack}
+          className="flex items-center space-x-2 text-gray-400 hover:text-white transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>返回</span>
+        </button>
+        {fromSearch && (
+          <button
+            onClick={handleExit}
+            className="flex items-center gap-2 px-4 py-2 bg-cyber-card border border-cyber-border rounded-lg
+                       hover:border-neon-blue/30 text-gray-400 hover:text-white transition-all"
+          >
+            <X className="w-4 h-4" />
+            <span>退出</span>
+          </button>
+        )}
+      </div>
       
       {/* Main Content */}
       <div className="cyber-card p-8">
