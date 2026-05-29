@@ -4,10 +4,13 @@ import { Filter, RefreshCw, Sparkles } from 'lucide-react'
 import { hotspotApi } from '../services/api'
 import HotspotCard from '../components/HotspotCard'
 import SearchBox from '../components/SearchBox'
+import useScrollMemory from '../hooks/useScrollMemory'
 
 function HotspotList() {
   const [searchParams, setSearchParams] = useSearchParams()
   const filter = searchParams.get('source') || 'all'
+
+  useScrollMemory()
 
   const [hotspots, setHotspots] = useState([])
   const [loading, setLoading] = useState(true)

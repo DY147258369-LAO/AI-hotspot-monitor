@@ -2,8 +2,11 @@ import { useEffect, useState, useRef, useCallback } from 'react'
 import { TrendingUp, Globe, Cpu, Clock, CheckCircle } from 'lucide-react'
 import { hotspotApi, crawlApi } from '../services/api'
 import HotspotCard from '../components/HotspotCard'
+import useScrollMemory from '../hooks/useScrollMemory'
 
 function Dashboard() {
+  useScrollMemory()
+
   const [stats, setStats] = useState({
     total: 0,
     today: 0,

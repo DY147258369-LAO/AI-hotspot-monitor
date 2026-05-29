@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, TrendingUp, Heart, MessageCircle, Share2, Eye,
 import { formatDistanceToNow } from 'date-fns'
 import { zhCN } from 'date-fns/locale'
 import { searchApi } from '../services/api'
+import useScrollMemory from '../hooks/useScrollMemory'
 
 const CACHE_PREFIX = 'search_cache_'
 
@@ -51,6 +52,9 @@ function formatNumber(n) {
 function SearchResults() {
   const location = useLocation()
   const navigate = useNavigate()
+
+  useScrollMemory()
+
   const [results, setResults] = useState([])
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(true)
