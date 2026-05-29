@@ -68,13 +68,28 @@ export async function crawlBing() {
           const countMatch = countText.match(/([\d,]+)/)
           const heat = countMatch ? parseInt(countMatch[1].replace(/,/g, '')) : 0
 
+          const descSelectors = ['.description', '.summary', 'p', '[class*="desc"]']
+          let descEl = null
+          for (const sel of descSelectors) {
+            descEl = el.querySelector(sel)
+            if (descEl && descEl.textContent.trim()) break
+          }
+          const content = descEl?.textContent?.trim()?.substring(0, 200) || ''
+
           if (title && title.length > 2) {
             items.push({
               title,
+              content,
               url: titleEl.href || `https://www.bing.com/search?q=${encodeURIComponent(title)}`,
               heat_rank: index + 1,
               heat_score: heat || (50 - index) * 1000,
               crawled_at: new Date().toISOString(),
+              published_at: null,
+              view_count: 0,
+              like_count: 0,
+              comment_count: 0,
+              share_count: 0,
+              copyright: null,
             })
           }
         }

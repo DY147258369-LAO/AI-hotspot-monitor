@@ -7,6 +7,7 @@ import { crawlDouyin } from './douyin.js'
 import { checkAndAlert } from '../utils/alertService.js'
 import { cleanLogs, verifyLogCleanup } from '../utils/logCleaner.js'
 import { validateFreshness, generateFreshnessReport } from '../utils/freshnessValidator.js'
+import { summarizeContent } from '../services/aiService.js'
 
 /**
  * 计算热点准确度分数
@@ -96,80 +97,101 @@ function filterByAccuracy(data, platform) {
 }
 
 /**
- * 自动生成热点总结（45-55字）
- * 基于标题和内容生成简洁的总结
+ * 自动生成热点总结（45-80字）
+ * 优先使用 AI 生成，降级到文本提取
  */
 function generateSummary(title, content) {
-  // 优先使用内容，如果没有内容则使用标题
-  const text = content || title || ''
-
-  if (!text || text.length === 0) {
-    return '该热点暂无详细内容。'
-  }
-
-  // 清理文本：移除多余空格和特殊字符
-  const cleanText = text.replace(/\s+/g, ' ').trim()
-
-  // 提取核心内容（取前100字作为素材）
-  const sourceText = cleanText.slice(0, 100)
-
-  // 生成总结策略：
-  // 1. 如果原文较短，直接使用
-  // 2. 如果原文较长，提取关键信息
-
-  let summary = ''
-
-  if (sourceText.length <= 55) {
-    // 原文较短，直接使用并补充
-    summary = sourceText
-    if (summary.length < 45) {
-      summary += '，引发网友广泛关注和讨论。'
+  const text = content || ''
+  if (text && text.length > 0 && text !== '-') {
+    const cleanText = text.replace(/\s+/g, ' ').trim()
+    if (cleanText.length <= 80) return cleanText
+    let cutIndex = 65
+    for (let i = 65; i >= 45; i--) {
+      if (/[。！？；\n]/.test(cleanText[i])) { cutIndex = i + 1; break }
     }
-  } else {
-    // 原文较长，智能提取
-    // 尝试在45-55字范围内找到合适的断句点
-    const targetLength = 50
-    const minLength = 45
-    const maxLength = 55
-
-    // 优先尝试在目标长度附近找句号、逗号或空格
-    let cutIndex = targetLength
-
-    // 向前查找合适的断句点
-    for (let i = targetLength; i >= minLength; i--) {
-      if (/[。，！？；]/.test(sourceText[i])) {
-        cutIndex = i + 1
-        break
+    if (cutIndex === 65) {
+      for (let i = 65; i <= Math.min(80, cleanText.length); i++) {
+        if (/[。！？；\n]/.test(cleanText[i])) { cutIndex = i + 1; break }
       }
     }
+    let summary = cleanText.slice(0, cutIndex).trim()
+    if (!/[。！？]$/.test(summary) && summary.length < 80) summary += '。'
+    return summary.length > 80 ? summary.slice(0, 79) + '…' : summary
+  }
 
-    // 如果没找到，向后查找
-    if (cutIndex === targetLength) {
-      for (let i = targetLength; i <= maxLength && i < sourceText.length; i++) {
-        if (/[。，！？；]/.test(sourceText[i])) {
-          cutIndex = i + 1
-          break
-        }
+  if (title && title.length > 0) {
+    return `「${title}」相关热点话题。`
+  }
+
+  return null
+}
+
+/**
+ * AI 批量生成总结（异步，不阻塞爬虫）
+ */
+async function generateAISummariesBatch(items) {
+  const apiKey = process.env.OPENROUTER_API_KEY || null
+  if (!apiKey) {
+    console.log('[AI总结] 未配置 OpenRouter API Key，跳过 AI 总结')
+    return []
+  }
+
+  const db = getDb()
+  let updated = 0
+
+  for (const item of items) {
+    const text = item.content || item.title || ''
+    if (!text || text.length < 10) continue
+
+    try {
+      const aiSummary = await summarizeContent(item.title, text)
+      if (aiSummary && aiSummary.length > 10) {
+        await db.execute(
+          'UPDATE hotspots SET summary = ? WHERE id = ?',
+          [aiSummary, item.id]
+        )
+        updated++
+        await new Promise(r => setTimeout(r, 500))
       }
-    }
-
-    // 截取总结
-    summary = sourceText.slice(0, cutIndex).trim()
-
-    // 确保总结完整（如果不是以标点结尾，添加句号）
-    if (!/[。！？]/.test(summary[summary.length - 1])) {
-      summary += '。'
+    } catch (e) {
+      console.error(`[AI总结] ${item.id} 失败:`, e.message)
     }
   }
 
-  // 最终长度校验
-  if (summary.length < 45) {
-    summary += '该话题持续发酵中。'
-  } else if (summary.length > 55) {
-    summary = summary.slice(0, 54) + '...'
+  console.log(`[AI总结] 完成，更新 ${updated}/${items.length} 条`)
+  return updated
+}
+
+/**
+ * 统一数据标准化适配层
+ * 确保不同来源平台的数据格式一致，处理边界情况
+ *
+ * 互动数据可用性按来源分级：
+ *   Level A（丰富）: bilibili - 有点赞/评论/转发/播放
+ *   Level B（部分）: weibo - 有阅读/讨论，无点赞/转发
+ *   Level C（有限）: douyin, baidu - 可能无互动数据
+ *   Level D（无）  : bing, googleTrends - 无互动数据
+ */
+function normalizeInteractionData(item, source) {
+  const levelMap = {
+    bilibili: 'A',
+    weibo: 'B',
+    douyin: 'C',
+    baidu: 'C',
+    bing: 'D',
+    googleTrends: 'D',
   }
 
-  return summary
+  const level = levelMap[source] || 'D'
+
+  return {
+    view_count: Number(item.view_count) || 0,
+    like_count: Number(item.like_count) || 0,
+    comment_count: Number(item.comment_count) || 0,
+    share_count: Number(item.share_count) || 0,
+    interaction_level: level,
+    interaction_available: level === 'A' || level === 'B',
+  }
 }
 
 const crawlers = {
@@ -337,21 +359,29 @@ export async function runAllCrawlers() {
       if (validData.length > 0) {
         console.log(`[${name}] 开始保存数据到数据库，共 ${validData.length} 条`)
         let savedCount = 0
+        const savedItems = []
         for (const item of validData) {
-          // 自动生成45-55字的热点总结
           const summary = generateSummary(item.title, item.content)
 
           try {
             const result = await db.execute(
-              `INSERT INTO hotspots (title, content, url, source, heat_rank, heat_score, summary, crawled_at, created_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+              `INSERT INTO hotspots (title, content, url, source, heat_rank, heat_score,
+                 summary, crawled_at, created_at, published_at, like_count, comment_count,
+                 share_count, view_count, copyright)
+               VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'), ?, ?, ?, ?, ?, ?)
                ON CONFLICT(title, source) DO UPDATE SET
                  content = excluded.content,
                  heat_rank = excluded.heat_rank,
                  heat_score = excluded.heat_score,
                  summary = excluded.summary,
                  crawled_at = datetime('now'),
-                 created_at = datetime('now')`,
+                 created_at = datetime('now'),
+                 published_at = COALESCE(excluded.published_at, hotspots.published_at),
+                 like_count = excluded.like_count,
+                 comment_count = excluded.comment_count,
+                 share_count = excluded.share_count,
+                 view_count = excluded.view_count,
+                 copyright = COALESCE(excluded.copyright, hotspots.copyright)`,
               [
                 item.title,
                 item.content || '',
@@ -360,9 +390,18 @@ export async function runAllCrawlers() {
                 item.heat_rank || 0,
                 item.heat_score || 0,
                 summary,
+                item.published_at || null,
+                item.like_count || 0,
+                item.comment_count || 0,
+                item.share_count || 0,
+                item.view_count || 0,
+                item.copyright || null,
               ]
             )
             savedCount++
+            if (result.lastInsertRowid) {
+              savedItems.push({ id: Number(result.lastInsertRowid), title: item.title, content: item.content })
+            }
             if (savedCount <= 3) {
               console.log(`[${name}] 保存第${savedCount}条: title=${item.title?.substring(0, 30)}, heat_rank=${item.heat_rank}, heat_score=${item.heat_score}`)
             }
@@ -371,6 +410,13 @@ export async function runAllCrawlers() {
           }
         }
         console.log(`✓ ${name}: 成功保存 ${savedCount}/${validData.length} 条实时数据 (${duration}ms)`)
+
+        // 异步 AI 总结（不阻塞）
+        if (savedItems.length > 0) {
+          generateAISummariesBatch(savedItems).catch(e =>
+            console.error(`[${name}] AI总结异步失败:`, e.message)
+          )
+        }
       } else {
         console.warn(`⚠ ${name}: 未获取到有效数据 (${duration}ms)`)
       }

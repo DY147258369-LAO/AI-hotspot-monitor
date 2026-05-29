@@ -51,9 +51,30 @@ export async function initDatabase() {
     await db.execute(`ALTER TABLE hotspots ADD COLUMN heat_rank INTEGER DEFAULT 0`)
     console.log('已添加 heat_rank 字段到 hotspots 表')
   } catch (err) {
-    // 字段已存在，忽略错误
     if (!err.message.includes('duplicate column') && !err.message.includes('already exists')) {
       console.error('添加 heat_rank 字段失败:', err.message)
+    }
+  }
+
+  // 迁移：添加富内容展示字段（v1.2）
+  const contentFields = [
+    { name: 'published_at', def: 'TEXT' },
+    { name: 'like_count', def: 'INTEGER DEFAULT 0' },
+    { name: 'comment_count', def: 'INTEGER DEFAULT 0' },
+    { name: 'share_count', def: 'INTEGER DEFAULT 0' },
+    { name: 'view_count', def: 'INTEGER DEFAULT 0' },
+    { name: 'copyright', def: 'TEXT' },
+    { name: 'ai_relevance', def: 'TEXT' },
+  ]
+
+  for (const field of contentFields) {
+    try {
+      await db.execute(`ALTER TABLE hotspots ADD COLUMN ${field.name} ${field.def}`)
+      console.log(`已添加 ${field.name} 字段到 hotspots 表`)
+    } catch (err) {
+      if (!err.message.includes('duplicate column') && !err.message.includes('already exists')) {
+        console.error(`添加 ${field.name} 字段失败:`, err.message)
+      }
     }
   }
 

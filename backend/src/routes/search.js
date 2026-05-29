@@ -2,6 +2,7 @@ import express from 'express'
 import { getDb } from '../models/db.js'
 import { chromium } from 'playwright'
 import { searchDouyin, searchBilibili, isPlatformEnabled } from '../crawlers/search.js'
+import { analyzeRelevance } from '../services/aiService.js'
 
 const router = express.Router()
 
@@ -305,7 +306,14 @@ function formatResult(item) {
     accuracy_level: getAccuracyLevel(item.accuracy_score),
     sentiment: item.sentiment,
     created_at: item.created_at,
-    crawled_at: item.crawled_at
+    crawled_at: item.crawled_at,
+    published_at: item.published_at,
+    like_count: item.like_count || 0,
+    comment_count: item.comment_count || 0,
+    share_count: item.share_count || 0,
+    view_count: item.view_count || 0,
+    copyright: item.copyright,
+    ai_relevance: item.ai_relevance,
   }
 }
 
@@ -663,5 +671,50 @@ async function crawlSogou(encodedKeyword, keyword) {
 
   return results
 }
+
+/**
+ * AI 相关性分析端点
+ * POST /api/search/relevance
+ * 为指定热点生成 AI 相关性分析文本，并保存到数据库
+ */
+router.post('/relevance', async (req, res) => {
+  const { hotspotId, keyword } = req.body
+
+  if (!hotspotId || !keyword) {
+    return res.status(400).json({ error: '缺少 hotspotId 或 keyword 参数' })
+  }
+
+  try {
+    const db = getDb()
+    const result = await db.execute({
+      sql: 'SELECT * FROM hotspots WHERE id = ?',
+      args: [hotspotId],
+    })
+
+    const hotspot = result.rows[0]
+    if (!hotspot) {
+      return res.status(404).json({ error: '热点不存在' })
+    }
+
+    // 如果已有缓存，直接返回
+    if (hotspot.ai_relevance) {
+      return res.json({ success: true, ai_relevance: hotspot.ai_relevance, cached: true })
+    }
+
+    const aiRelevance = await analyzeRelevance(hotspot.title, hotspot.content, keyword)
+
+    if (aiRelevance) {
+      await db.execute(
+        'UPDATE hotspots SET ai_relevance = ? WHERE id = ?',
+        [aiRelevance, hotspotId]
+      )
+    }
+
+    res.json({ success: true, ai_relevance: aiRelevance || '暂无法分析', cached: false })
+  } catch (error) {
+    console.error('[AI相关性] 分析失败:', error)
+    res.status(500).json({ error: 'AI 分析失败', message: error.message })
+  }
+})
 
 export default router

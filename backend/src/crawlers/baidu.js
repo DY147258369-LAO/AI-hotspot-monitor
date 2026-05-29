@@ -59,15 +59,84 @@ export async function crawlBaidu() {
     // 解析API数据
     if (apiResponse.data && apiResponse.data.cards && apiResponse.data.cards.length > 0) {
       const card = apiResponse.data.cards[0]
-      if (card.content) {
-        hotspots = card.content.map((item, index) => ({
-          title: (item.word || item.query || '').trim(),
-          content: (item.desc || '').trim(),
-          url: item.rawUrl || item.url || `https://www.baidu.com/s?wd=${encodeURIComponent(item.word || '')}`,
-          heat_rank: index + 1,
-          heat_score: item.hotScore || item.hot_score || (50 - index) * 1000,
-          crawled_at: new Date().toISOString(),
-        })).filter(item => item.title && item.title.length > 2)
+      if (card.content && card.content.length > 0) {
+        const firstItem = card.content[0] || {}
+        monitor.info('API返回字段', { fields: Object.keys(firstItem).join(',') })
+
+        hotspots = card.content.map((item, index) => {
+          const viewCount = Number(item.viewCount || item.view_count || item.clickCount || item.click_count
+            || item.searchCount || item.search_count || item.readCount || item.read_count || 0)
+          const discussCount = Number(item.commentCount || item.comment_count || item.discussCount || item.discuss_count || 0)
+
+          return {
+            title: (item.word || item.query || '').trim(),
+            content: (item.desc || item.abstract || '').trim(),
+            url: item.rawUrl || item.url || `https://www.baidu.com/s?wd=${encodeURIComponent(item.word || '')}`,
+            heat_rank: index + 1,
+            heat_score: item.hotScore || item.hot_score || (50 - index) * 1000,
+            crawled_at: new Date().toISOString(),
+            published_at: item.create_time ? new Date(item.create_time * 1000).toISOString() : null,
+            view_count: viewCount,
+            like_count: 0,
+            comment_count: discussCount,
+            share_count: 0,
+            copyright: item.source || item.author || item.publisher || null,
+          }
+        }).filter(item => item.title && item.title.length > 2)
+      }
+    }
+
+    // 第二步：从页面尝试获取搜索量/点击量
+    if (hotspots.length > 0 && page) {
+      try {
+        monitor.info('尝试从百度热搜页面抓取额外数据')
+        await page.waitForTimeout(2000)
+
+        const pageData = await page.evaluate(() => {
+          const result = {}
+          const items = document.querySelectorAll('[class*="item"], [class*="card"], [class*="list"] li, [class*="row"]')
+
+          items.forEach(item => {
+            const titleEl = item.querySelector('[class*="title"], [class*="word"], a[href*="s?wd="], h3, span')
+            if (!titleEl) return
+            const title = titleEl.textContent.trim()
+            if (!title || title.length < 2) return
+
+            const countEls = item.querySelectorAll('[class*="count"], [class*="hot"], [class*="index"], [class*="score"]')
+            let hotVal = 0
+            countEls.forEach(el => {
+              const t = el.textContent.trim()
+              const m = t.match(/([\d.]+[万亿]?)/)
+              if (m) {
+                let n = parseFloat(m[1].replace(/[万亿]/g, ''))
+                if (m[1].includes('万')) n *= 10000
+                if (m[1].includes('亿')) n *= 100000000
+                if (n > hotVal) hotVal = Math.round(n)
+              }
+            })
+
+            if (title) result[title] = { view_count: hotVal }
+          })
+          return result
+        })
+
+        let merged = 0
+        hotspots.forEach(h => {
+          const exact = pageData[h.title]
+          if (exact && exact.view_count > 0) { h.view_count = Math.max(h.view_count, exact.view_count); merged++ }
+          if (!exact) {
+            for (const [key, val] of Object.entries(pageData)) {
+              if ((key.includes(h.title) || h.title.includes(key)) && val.view_count > 0) {
+                h.view_count = Math.max(h.view_count, val.view_count)
+                merged++
+                break
+              }
+            }
+          }
+        })
+        monitor.info('百度页面数据合并完成', { merged, total: hotspots.length })
+      } catch (pageErr) {
+        monitor.warn('百度页面抓取失败，使用API数据', { error: pageErr.message })
       }
     }
 

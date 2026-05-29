@@ -62,14 +62,21 @@ export async function crawlBilibili() {
         const title = item.title || ''
         const owner = item.owner ? item.owner.name : ''
         const stat = item.stat || {}
-        
+        const desc = (item.desc || '').replace(/<[^>]+>/g, '').trim().substring(0, 120)
+
         return {
           title: title.trim(),
-          content: owner ? `UP主: ${owner}` : '',
+          content: desc || `UP主: ${owner}`,
           url: item.short_link || item.short_link_v2 || `https://www.bilibili.com/video/${item.bvid}`,
           heat_rank: index + 1,
           heat_score: stat.view || stat.coin || (50 - index) * 1000,
           crawled_at: new Date().toISOString(),
+          published_at: item.pubdate ? new Date(item.pubdate * 1000).toISOString() : null,
+          view_count: stat.view || 0,
+          like_count: stat.like || 0,
+          comment_count: stat.reply || 0,
+          share_count: stat.share || 0,
+          copyright: owner,
         }
       }).filter(item => item.title && item.title.length > 2)
     }

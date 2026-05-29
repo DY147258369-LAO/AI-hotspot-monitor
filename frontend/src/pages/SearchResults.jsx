@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { useLocation, useNavigate, Link } from 'react-router-dom'
-import { ArrowLeft, ExternalLink, TrendingUp, MessageSquare, Globe, Clock, X, CheckCircle } from 'lucide-react'
+import { ArrowLeft, ExternalLink, TrendingUp, Heart, MessageCircle, Share2, Eye, User, Clock, Globe, X, CheckCircle } from 'lucide-react'
 import { formatDistanceToNow } from 'date-fns'
 import { zhCN } from 'date-fns/locale'
 import { searchApi } from '../services/api'
@@ -39,6 +39,13 @@ function saveToCache(query, results) {
   } catch (e) {
     /* ignore quota errors */
   }
+}
+
+function formatNumber(n) {
+  if (!n || n === 0) return null
+  if (n >= 100000000) return (n / 100000000).toFixed(1) + '亿'
+  if (n >= 10000) return (n / 10000).toFixed(1) + '万'
+  return n.toLocaleString()
 }
 
 function SearchResults() {
@@ -250,10 +257,38 @@ function SearchResults() {
               </Link>
 
               <div className="flex items-center justify-between text-xs text-gray-500 mt-auto pt-3 border-t border-cyber-border">
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3 h-3" />
-                  {item.crawled_at && formatDistanceToNow(new Date(item.crawled_at), { addSuffix: true, locale: zhCN })}
-                </span>
+                {item.published_at && (
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3 h-3" />
+                    {formatDistanceToNow(new Date(item.published_at), { addSuffix: true, locale: zhCN })}
+                  </span>
+                )}
+                {item.copyright && (
+                  <span className="flex items-center gap-1 truncate max-w-[80px]" title={item.copyright}>
+                    <User className="w-3 h-3 flex-shrink-0" />
+                    <span className="truncate">{item.copyright}</span>
+                  </span>
+                )}
+                <div className="flex items-center gap-1.5 ml-auto">
+                  {item.view_count > 0 && (
+                    <span className="flex items-center gap-0.5">
+                      <Eye className="w-3 h-3" />
+                      <span>{formatNumber(item.view_count)}</span>
+                    </span>
+                  )}
+                  {item.like_count > 0 && (
+                    <span className="flex items-center gap-0.5">
+                      <Heart className="w-3 h-3" />
+                      <span>{formatNumber(item.like_count)}</span>
+                    </span>
+                  )}
+                  {item.comment_count > 0 && (
+                    <span className="flex items-center gap-0.5">
+                      <MessageCircle className="w-3 h-3" />
+                      <span>{formatNumber(item.comment_count)}</span>
+                    </span>
+                  )}
+                </div>
                 {item.url && (
                   <a
                     href={item.url}

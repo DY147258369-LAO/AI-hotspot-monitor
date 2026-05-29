@@ -58,16 +58,104 @@ export async function crawlWeibo() {
     // 解析API数据
     if (apiResponse.data && apiResponse.data.realtime) {
       hotspots = apiResponse.data.realtime
-        .filter(item => item.ad_type === undefined || item.ad_type === null) // 过滤广告
+        .filter(item => item.ad_type === undefined || item.ad_type === null)
         .map((item, index) => ({
           title: (item.word || item.note || '').trim(),
-          content: (item.word_scheme || '').trim(),
+          content: (item.note || '').trim(),
           url: `https://s.weibo.com/weibo?q=${encodeURIComponent(item.word_scheme || item.word || '')}`,
           heat_rank: index + 1,
           heat_score: item.raw_hot || item.num || (50 - index) * 1000,
           crawled_at: new Date().toISOString(),
+          published_at: item.onboard_time ? new Date(item.onboard_time * 1000).toISOString() : null,
+          view_count: 0,
+          like_count: 0,
+          comment_count: 0,
+          share_count: 0,
+          copyright: null,
         }))
         .filter(item => item.title && item.title.length > 2)
+    }
+
+    // 第二步：从热搜页面抓取阅读量和讨论量（API不返回这些字段）
+    if (hotspots.length > 0) {
+      try {
+        monitor.info('正在从热搜页面抓取互动数据')
+        await monitoredGoto(page, 'https://s.weibo.com/top/summary', monitor, {
+          waitUntil: 'domcontentloaded',
+          timeout: 15000,
+        })
+        await page.waitForSelector('table tbody tr', { timeout: 5000 }).catch(() => {})
+
+        const pageData = await page.evaluate(() => {
+          const result = {}
+          let sampleTexts = []
+          const rows = document.querySelectorAll('#pl_top_realtimehot tbody tr, table tbody tr')
+
+          rows.forEach((row, rowIdx) => {
+            const titleEl = row.querySelector('td.td-02 a, td a')
+            if (!titleEl) return
+            const title = titleEl.textContent.trim()
+            if (!title || title.length < 2) return
+
+            if (rowIdx < 3) sampleTexts.push(row.textContent.trim().substring(0, 200))
+
+            const allSpans = row.querySelectorAll('span')
+            let readCount = 0
+            let discussCount = 0
+
+            allSpans.forEach(span => {
+              const text = span.textContent.trim()
+              const readMatch = text.match(/阅读\s*([\d.]+[万亿]?)/)
+              if (readMatch) {
+                let num = parseFloat(readMatch[1].replace(/[万亿]/g, ''))
+                if (readMatch[1].includes('万')) num *= 10000
+                if (readMatch[1].includes('亿')) num *= 100000000
+                readCount = Math.round(num)
+              }
+            })
+
+            const allTDs = row.querySelectorAll('td')
+            allTDs.forEach(td => {
+              const text = td.textContent.trim()
+              const discussMatch = text.match(/讨论\s*([\d.]+[万亿]?)/)
+              if (discussMatch) {
+                let num = parseFloat(discussMatch[1].replace(/[万亿]/g, ''))
+                if (discussMatch[1].includes('万')) num *= 10000
+                if (discussMatch[1].includes('亿')) num *= 100000000
+                discussCount = Math.round(num)
+              }
+            })
+
+            if (readCount > 0 || discussCount > 0) {
+              result[title] = { view_count: readCount, comment_count: discussCount }
+            }
+          })
+          result.__samples = sampleTexts
+          return result
+        })
+
+        if (pageData.__samples) {
+          monitor.info('页面行文本样例', { samples: pageData.__samples })
+          delete pageData.__samples
+        }
+
+        const mergedCount = hotspots.reduce((c, h) => {
+          const exact = pageData[h.title]
+          if (exact) { h.view_count = exact.view_count; h.comment_count = exact.comment_count; return c + 1 }
+          for (const [key, val] of Object.entries(pageData)) {
+            if (key.includes(h.title) || h.title.includes(key)) {
+              h.view_count = val.view_count
+              h.comment_count = val.comment_count
+              return c + 1
+            }
+          }
+          return c
+        }, 0)
+
+        monitor.info('互动数据合并完成', { merged: mergedCount, total: hotspots.length })
+      } catch (pageErr) {
+        monitor.warn('页面互动数据抓取失败，保持默认值', { error: pageErr.message })
+      }
     }
 
     // 如果API获取失败，回退到页面抓取

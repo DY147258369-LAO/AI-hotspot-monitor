@@ -51,6 +51,11 @@ router.get('/', async (req, res) => {
     params.push(threeMonthsAgoStr, threeMonthsAgoStr)
     console.log(`[API /hotspots] 时间过滤条件: >= ${threeMonthsAgoStr}`)
 
+    // 全部标签页仅展示5个指定平台，排除搜索结果
+    if (!source || source === 'all') {
+      whereClause += " AND source IN ('weibo', 'douyin', 'baidu', 'bilibili', 'bing')"
+    }
+
     if (source && source !== 'all') {
       whereClause += ' AND source = ?'
       params.push(source)

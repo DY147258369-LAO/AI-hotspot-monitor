@@ -45,6 +45,8 @@ export const settingsApi = {
 export const searchApi = {
   // 搜索热点（固定3个月内，按热度+时间排序）
   crawlAndSearch: (keyword) => api.post('/search', { keyword }),
+  // AI 相关性分析
+  getRelevance: (hotspotId, keyword) => api.post('/search/relevance', { hotspotId, keyword }),
 }
 
 export default api

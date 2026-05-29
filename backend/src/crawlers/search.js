@@ -145,6 +145,7 @@ export async function searchDouyin(keyword) {
           const video = item.video || item.aweme_info || {}
           const desc = video.desc || item.desc || ''
           const author = video.author?.nickname || item.author?.nickname || ''
+          const stats = video.statistics || {}
           if (desc && desc.length > 2) {
             results.push({
               title: desc.trim(),
@@ -152,8 +153,14 @@ export async function searchDouyin(keyword) {
               url: `https://www.douyin.com/video/${video.aweme_id || item.aweme_id || ''}`,
               source: 'douyin',
               heat_rank: index + 1,
-              heat_score: (video.statistics?.digg_count || item.digg_count || 0) * 10 + (50 - index) * 100,
+              heat_score: ((stats.digg_count || item.digg_count || 0) * 10) + (50 - index) * 100,
               crawled_at: now(),
+              published_at: video.create_time ? new Date(video.create_time * 1000).toISOString() : null,
+              like_count: stats.digg_count || item.digg_count || 0,
+              comment_count: stats.comment_count || item.comment_count || 0,
+              share_count: stats.share_count || item.share_count || 0,
+              view_count: stats.play_count || item.play_count || 0,
+              copyright: author,
             })
           }
         })
@@ -251,15 +258,21 @@ export async function searchBilibili(keyword) {
             section.items.forEach((item, index) => {
               const title = item.title?.replace(/<[^>]+>/g, '')?.trim() || ''
               const author = item.author || item.up_name || ''
+              const desc = (item.description || '').replace(/<[^>]+>/g, '').trim().substring(0, 120)
               if (title && title.length > 2) {
                 results.push({
                   title,
-                  content: author ? `UP主: ${author}` : '',
+                  content: desc || (author ? `UP主: ${author}` : ''),
                   url: item.arcurl || item.link || `https://www.bilibili.com/video/${item.bvid || ''}`,
                   source: 'bilibili',
                   heat_rank: index + 1,
                   heat_score: (item.play || item.view || 0) + (50 - index) * 100,
                   crawled_at: now(),
+                  published_at: item.pubdate ? new Date(item.pubdate * 1000).toISOString() : null,
+                  view_count: item.play || item.video_review || 0,
+                  like_count: item.like || 0,
+                  comment_count: item.review || 0,
+                  copyright: author,
                 })
               }
             })
